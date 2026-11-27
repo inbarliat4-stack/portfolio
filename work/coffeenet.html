@@ -33,12 +33,11 @@
         <a class="back" href="../index.html#work">← All work</a>
         <p class="eyebrow">Mobile app · Research to live product</p>
         <h1 class="display">CoFFeeNet</h1>
-        <p class="lead">From survey and interviews to a working app for both sides of the order: the buyer and the seller.</p>
-        <p class="todo">One sentence on what CoFFeeNet is and the problem it solves, from your research boards.</p>
+        <p class="lead">A marketplace for take-out coffee in Tel Aviv: neighbours who can make a good cup sell it to coffee lovers nearby, for a fraction of café prices. I took it from survey and interviews to a working app for both sides of the order.</p>
         <dl class="facts">
           <div><dt>Role</dt><dd>Research, product, design and build</dd></div>
-          <div><dt>Platform</dt><dd>Mobile web app (installable)</dd></div>
-          <div><dt>Timeline</dt><dd class="todo" style="padding:4px 8px">Dates</dd></div>
+          <div><dt>Context</dt><dd>UX/UI course final project, Netcraft Academy</dd></div>
+          <div><dt>Scope</dt><dd>150+ hours · 40 screens · 15 components</dd></div>
           <div><dt>Status</dt><dd><span class="tag live">Live</span></dd></div>
         </dl>
       </div>
@@ -65,37 +64,77 @@
         <div class="chapter">
           <div class="label">The problem</div>
           <div class="content">
-            <h2 class="h3">What wasn't working, and for whom</h2>
-            <p class="todo">The problem statement and why it matters, from the survey results.</p>
+            <h2 class="h3">Coffee in Tel Aviv became a luxury</h2>
+            <p>Tel Aviv ranks among the most expensive cities in the world. From 2017 to 2021 the price of a cup of coffee rose by over 40%, while the average salary rose by only 9%.</p>
+            <p>The idea: a social-impact marketplace built on the sharing economy. Anyone who can make a cup of coffee, on a fancy machine, a moka pot or just a kettle, can sell it to a coffee lover nearby.</p>
+            <figure class="slide"><a href="../assets/coffeenet/01.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/01.png" width="1920" height="2756" loading="lazy" alt="The problem and the idea: coffee price in Tel Aviv up over 40% from 2017 to 2021, and CoFFeeNet as a marketplace for take-out coffee"></a></figure>
           </div>
         </div>
 
         <div class="chapter">
-          <div class="label">Users and research</div>
+          <div class="label">Research</div>
           <div class="content">
-            <h2 class="h3">Who it's for and what they told me</h2>
+            <h2 class="h3">What the market and the people told me</h2>
             <ul class="pill-list">
-              <li>Survey</li><li>Interviews</li><li>Persona</li><li>User journey</li><li>Kano model</li><li>User flows</li><li>Usability tests</li>
+              <li>Competitor analysis</li><li>Survey</li><li>In-depth interviews</li><li>Insights</li>
             </ul>
-            <p class="todo">Two or three key findings, and the research boards as images.</p>
+            <p>I compared take-out, ordering and location-based marketplace apps (Skip, Wolt, Airbnb) to borrow what works and find the gaps. Then I surveyed 40 people and held 5 in-depth interviews.</p>
+            <ul>
+              <li><strong>Trust comes first.</strong> 83% said reviews matter most in a pick-up coffee app, ahead of friendly service (73%) and cost (63%).</li>
+              <li><strong>Price and the queue hurt.</strong> Interviewees called Tel Aviv cafés overpriced, loud and crowded, and nobody likes tipping for coffee.</li>
+              <li><strong>Community is a draw.</strong> People liked the idea of acting together against high prices, like a friend making you a coffee exactly when you need it.</li>
+            </ul>
+            <figure class="slide"><a href="../assets/coffeenet/03.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/03.png" width="1920" height="1858" loading="lazy" alt="Competitor analysis table comparing Skip, Wolt and Airbnb"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/04.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/04.png" width="1920" height="1834" loading="lazy" alt="Design references from Skip, Wolt and Airbnb"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/05.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/05.png" width="1920" height="2347" loading="lazy" alt="Survey results: 40 respondents, reviews ranked the most important feature"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/06.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/06.png" width="1920" height="2636" loading="lazy" alt="In-depth interviews: 5 conversations and key quotes"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/07.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/07.png" width="1920" height="1638" loading="lazy" alt="Insights: user goals and pain points"></a></figure>
           </div>
         </div>
 
         <div class="chapter">
-          <div class="label">My role</div>
+          <div class="label">Definition</div>
           <div class="content">
-            <h2 class="h3">End to end, on my own</h2>
-            <p>Research, product definition, UX and UI design, and building the working app.</p>
+            <h2 class="h3">Who it's for, and what to build first</h2>
+            <ul class="pill-list">
+              <li>Persona</li><li>User scenario</li><li>Customer journey</li><li>Kano model</li><li>Information architecture</li><li>User flow</li>
+            </ul>
+            <p>Miri, 27, a freelance designer, loves the city but has to count every spend on small pleasures. Her journey map turned each pain into an idea, and a second survey run through the Kano model ranked the backlog.</p>
+            <p><strong>Must-be:</strong> quick login, a map, search, nearby listings, an inbox and an availability switch for sellers. <strong>Left out for now:</strong> navigation by transport, filtering and sorting, and order history, which users were indifferent to.</p>
+            <figure class="slide"><a href="../assets/coffeenet/08.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/08.png" width="1920" height="2427" loading="lazy" alt="User scenario and persona Miri Dolev"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/09.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/09.png" width="1920" height="2748" loading="lazy" alt="Customer journey map from download to rating"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/10.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/10.png" width="1920" height="2851" loading="lazy" alt="Kano model: attractive, one-dimensional, indifferent and must-be features"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/11.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/11.png" width="1920" height="2939" loading="lazy" alt="Information architecture by tab"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/12.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/12.png" width="1920" height="4067" loading="lazy" alt="User flow for buyers and sellers"></a></figure>
           </div>
         </div>
 
         <div class="chapter">
-          <div class="label">Key decisions</div>
+          <div class="label">Design and testing</div>
           <div class="content">
-            <h2 class="h3">What I chose, and what I left out</h2>
-            <p>The app serves two sides of one order. A buyer joins, finds a shop on the map, customises a drink and orders. The seller confirms, the buyer pays, tracks the order, picks it up and leaves a review. A seller opens a shop on a real street, receives and fulfils orders, edits the menu or closes the shop.</p>
-            <p class="todo">The trade-offs behind this: which features the Kano model put first, and what was cut.</p>
+            <h2 class="h3">From wireframes to a tested prototype</h2>
+            <p>I wireframed the core path, built a 24-screen prototype, and tested it with 10 people on 5 missions in Maze. The overall usability score was <strong>79%</strong>.</p>
+            <ul>
+              <li><strong>Placing an order worked:</strong> 93% direct success, 3% misclicks.</li>
+              <li><strong>Browsing the map and leaving a review were the weak spots:</strong> 53% and 25% direct success, with 43% and 64% misclicks.</li>
+            </ul>
+            <figure class="slide"><a href="../assets/coffeenet/13.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/13.png" width="1920" height="1307" loading="lazy" alt="Wireframes: sign in, buy or sell, explore, choose a seller, place and review order"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/14.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/14.png" width="1920" height="4303" loading="lazy" alt="Prototype: 24 screens"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/15.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/15.png" width="1920" height="1891" loading="lazy" alt="User testing results in Maze with heatmaps"></a></figure>
           </div>
+        </div>
+
+        <div class="chapter">
+          <div class="label">UI</div>
+          <div class="content">
+            <h2 class="h3">A warm, friendly look</h2>
+            <p>Poppins, a plum and hot-pink palette on coffee beige, and a UI kit of 15 flexible components. The onboarding invites people in with a few friendly screens. Buyers don't need to sign up; only sellers do.</p>
+            <figure class="slide"><a href="../assets/coffeenet/16.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/16.png" width="1920" height="2308" loading="lazy" alt="Typography and colours"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/17.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/17.png" width="1920" height="3068" loading="lazy" alt="UI kit"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/18.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/18.png" width="1920" height="2447" loading="lazy" alt="Onboarding screens"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/19.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/19.png" width="1920" height="1420" loading="lazy" alt="Browse: map, route and venues list"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/20.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/20.png" width="1920" height="1945" loading="lazy" alt="Final UI screens"></a></figure>
+            <figure class="slide"><a href="../assets/coffeenet/21.png" target="_blank" rel="noopener"><img src="../assets/coffeenet/21.png" width="1920" height="3656" loading="lazy" alt="Final UI screens"></a></figure>          </div>
         </div>
 
         <div class="chapter">
@@ -103,23 +142,15 @@
           <div class="content">
             <h2 class="h3">From Figma boards to a working app</h2>
             <p>I took the app from static design screens to a working product with AI coding tools: a real street map, both user flows, accounts and data saved on the device, and simulated counterparties so anyone can try a full order alone.</p>
-          </div>
-        </div>
-
-        <div class="chapter">
-          <div class="label">Result</div>
-          <div class="content">
-            <h2 class="h3">A live app anyone can try</h2>
-            <p>Both flows work end to end and the app is live on GitHub Pages.</p>
-            <p class="todo">Usability test results, if you have them. No invented numbers.</p>
+            <p>The app serves two sides of one order. A buyer finds a shop on the map, customises a drink and orders. The seller confirms, the buyer pays, tracks the order, picks it up and leaves a review. A seller opens a shop on a real street, receives and fulfils orders, edits the menu or closes the shop.</p>
           </div>
         </div>
 
         <div class="chapter">
           <div class="label">What's next</div>
           <div class="content">
-            <h2 class="h3">If this became a real product</h2>
-            <p class="todo">Next steps you would take: real payments, real sellers, what you'd measure.</p>
+            <h2 class="h3">Where testing points</h2>
+            <p>Testing showed where to work next: making shops easier to find on the map, and making it quicker to leave a review, the two missions with the most misclicks. Reviews are what users trust most, so that flow matters most.</p>
           </div>
         </div>
       </div>

@@ -124,6 +124,12 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px -12px rgb(0 
 .phone { --s: .7; width: calc(414px * var(--s)); height: calc(868px * var(--s)); border-radius: calc(60px * var(--s)); overflow: hidden; box-shadow: 0 24px 60px -24px rgb(0 0 0 / .35); }
 .phone iframe { width: 520px; height: 904px; border: 0; display: block; transform: scale(var(--s)) translate(-53px, -18px); transform-origin: 0 0; }
 .showcase .side { max-width: 320px; }
+
+/* Case-study slides (exported boards) */
+.slide { margin: 24px 0 0; border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--line); }
+.slide a { display: block; cursor: zoom-in; }
+.slide img { display: block; width: 100%; height: auto; }
+.chapter .content ul:not(.pill-list) { padding-left: 20px; }
 .showcase .side p { color: var(--ink-2); margin: 12px 0 0; font-size: 15px; }
 
 .chapter { display: grid; grid-template-columns: 240px 1fr; gap: 48px; padding: 56px 0; border-top: 1px solid var(--line); }
