@@ -128,6 +128,11 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px -12px rgb(0 
 .showcase .side .actions { flex-wrap: nowrap; }
 @media (max-width: 420px) { .showcase .side .actions { flex-wrap: wrap; } }
 
+/* Full case study page: the original boards stacked like the Adobe page */
+.deck-top { padding: 32px 0 24px; }
+.deck { max-width: 1120px; margin: 0 auto; background: #fff; }
+.deck img { display: block; width: 100%; height: auto; }
+
 /* Case-study slides (exported boards) */
 .slide { margin: 24px 0 0; border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--line); }
 .slide a { display: block; cursor: zoom-in; }
