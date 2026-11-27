@@ -124,7 +124,9 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px -12px rgb(0 
    (520×904) so it draws its own 390×844 device + 12px ring, then crop to that device and scale. */
 .phone { --s: .7; width: calc(414px * var(--s)); height: calc(868px * var(--s)); border-radius: calc(60px * var(--s)); overflow: hidden; box-shadow: 0 24px 60px -24px rgb(0 0 0 / .35); }
 .phone iframe { width: 520px; height: 904px; border: 0; display: block; transform: scale(var(--s)) translate(-53px, -18px); transform-origin: 0 0; }
-.showcase .side { max-width: 320px; }
+.showcase .side { max-width: 400px; }
+.showcase .side .actions { flex-wrap: nowrap; }
+@media (max-width: 420px) { .showcase .side .actions { flex-wrap: wrap; } }
 
 /* Case-study slides (exported boards) */
 .slide { margin: 24px 0 0; border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--line); }
