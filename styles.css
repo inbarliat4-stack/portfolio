@@ -139,6 +139,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px -12px rgb(0 
 .slide img { display: block; width: 100%; height: auto; }
 .chapter .content ul:not(.pill-list) { padding-left: 20px; }
 .showcase .side p { color: var(--ink-2); margin: 12px 0 0; font-size: 15px; }
+.showcase .side p.note { font-size: 13px; color: var(--ink-3); }
 
 .chapter { display: grid; grid-template-columns: 240px 1fr; gap: 48px; padding: 56px 0; border-top: 1px solid var(--line); }
 .chapter:first-of-type { border-top: 0; }
