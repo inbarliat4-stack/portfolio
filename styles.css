@@ -200,3 +200,4 @@ footer .links a:hover { color: var(--ink); }
 @media (min-width: 1000px) { .showcase:has(.phones) { flex-wrap: nowrap; gap: 36px; padding: 48px 32px; } .showcase:has(.phones) .side { max-width: 330px; flex: 1 1 300px; } .phones { flex-wrap: nowrap; gap: 24px; } }
 .showcase .side .btn { white-space: nowrap; }
 @media (min-width: 1000px) { .showcase:has(.phones) .side .actions { flex-wrap: wrap; } }
+@media (min-width: 1000px) { .showcase:has(.phones) .side .actions { flex-wrap: nowrap; gap: 8px; } .showcase:has(.phones) .side .btn { padding: 0 14px; font-size: 14px; } .showcase:has(.phones) .side { max-width: 350px; flex-basis: 340px; } }
