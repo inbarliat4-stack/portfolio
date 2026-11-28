@@ -201,3 +201,14 @@ footer .links a:hover { color: var(--ink); }
 .showcase .side .btn { white-space: nowrap; }
 @media (min-width: 1000px) { .showcase:has(.phones) .side .actions { flex-wrap: wrap; } }
 @media (min-width: 1000px) { .showcase:has(.phones) .side .actions { flex-wrap: nowrap; gap: 8px; } .showcase:has(.phones) .side .btn { padding: 0 14px; font-size: 14px; } .showcase:has(.phones) .side { max-width: 350px; flex-basis: 340px; } }
+
+/* Laptop frame for desktop products: app renders at 1280×800 and scales into the screen */
+.laptop-show { gap: 40px; }
+.laptop { --s: .5; width: calc(1280px * var(--s) + 28px); padding: 14px 14px 18px; background: #1d1d1f; border-radius: 18px 18px 6px 6px; box-shadow: 0 0 0 2px #3a3a3c inset, 0 24px 60px -24px rgb(0 0 0 / .4); }
+.lt-screen { width: calc(1280px * var(--s)); height: calc(800px * var(--s)); overflow: hidden; border-radius: 4px; background: #fff; }
+.lt-screen iframe { width: 1280px; height: 800px; border: 0; display: block; transform: scale(var(--s)); transform-origin: 0 0; }
+.lt-base { width: calc(1280px * var(--s) + 90px); height: 14px; margin: 0 -31px; background: linear-gradient(#d6d6da, #a9a9ae); border-radius: 0 0 14px 14px; position: relative; }
+.lt-base::before { content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 90px; height: 6px; background: #8e8e93; border-radius: 0 0 8px 8px; }
+@media (min-width: 1000px) { .laptop-show { flex-wrap: nowrap; padding: 48px 32px; } .laptop-show .side { max-width: 320px; } .laptop-show .side .actions { flex-wrap: nowrap; gap: 8px; } .laptop-show .side .btn { padding: 0 14px; font-size: 14px; } }
+@media (max-width: 760px) { .laptop { --s: .24; padding: 8px 8px 10px; } .lt-base { width: calc(1280px * var(--s) + 40px); margin: 0 -12px; } }
+@media (min-width: 1000px) { .laptop { --s: .46; } .laptop-show .ph-fig { padding: 0 22px; } }
