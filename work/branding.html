@@ -189,8 +189,8 @@
     const g = document.getElementById("omr-eq"); if (!g) return;
     const svg = g.closest("svg"), ps = [...g.children], BASE = 327;
     // [half, start, length, extra height, share of time rising]
-    const HITS = [["a", 0, .3, .38, .4], ["b", .32, .3, .85, .4]];
-    const DUR = .32 + .3;
+    const HITS = [["a", 0, .34, .38, .12], ["b", .32, .34, .85, .12]];   // like sound level bars: snap up, fall back
+    const DUR = .32 + .34;
     // fast rise, hold-free smooth glide back that stops exactly at the original height (no overshoot)
     const env = (x, r) => x <= 0 || x >= 1 ? 0 : x < r ? 1 - (1 - x / r) ** 3 : (1 + Math.cos(Math.PI * (x - r) / (1 - r))) / 2;
     let t0 = null, running = false;
