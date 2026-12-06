@@ -189,18 +189,26 @@
     const g = document.getElementById("omr-eq"); if (!g) return;
     const svg = g.closest("svg"), ps = [...g.children], BASE = 327;
     // [half, start, length, extra height, share of time rising]
-    const HITS = [["a", 0, .34, .38, .12], ["b", .32, .34, .85, .12]];   // like sound level bars: snap up, fall back
-    const ONE = .32 + .34 + .08, REPEAT = 2, DUR = ONE * REPEAT;        // ta-DUM, ta-DUM, then rest
+    const HITS = [["a", 0, .5, .38, .09], ["b", .32, .5, .85, .09]];     // like sound level bars: snap up, fall, bounce
+    const ONE = .32 + .5 + .04, REPEAT = 3, DUR = ONE * REPEAT;         // ta-DUM x3, then rest
     const role = p => p.dataset.h;                                       // same order in every letter
     // fast rise, hold-free smooth glide back that stops exactly at the original height (no overshoot)
-    const env = (x, r) => x <= 0 || x >= 1 ? 0 : x < r ? 1 - (1 - x / r) ** 3 : (1 + Math.cos(Math.PI * (x - r) / (1 - r))) / 2;
+    // snap up, fall back, then a small springy bounce around the original height before it settles
+    const env = (x, r) => {
+      if (x <= 0 || x >= 1) return 0;
+      if (x < r) return 1 - (1 - x / r) ** 3;
+      const f = (x - r) / (1 - r);                                   // 0..1 after the peak
+      if (f < .45) return (1 + Math.cos(Math.PI * f / .45)) / 2;      // fall back to the base
+      const b = (f - .45) / .55;                                     // bounce: dip, small rise, rest
+      return -.16 * Math.sin(Math.PI * 2 * b) * (1 - b) ** 2;
+    };
     let t0 = null, running = false;
     function draw(t) {
       ps.forEach(p => {
         let h = 0;
         const tt = t % ONE, rl = role(p);
         for (const [half, start, len, amp, r] of HITS) if (rl.includes(half)) h += amp * env((tt - start) / len, r);
-        p.setAttribute("transform", h ? `translate(0 ${BASE}) scale(1 ${(1 + h).toFixed(4)}) translate(0 ${-BASE})` : "");
+        p.setAttribute("transform", Math.abs(h) > .0005 ? `translate(0 ${BASE}) scale(1 ${(1 + h).toFixed(4)}) translate(0 ${-BASE})` : "");
       });
     }
     function tick(now) {
