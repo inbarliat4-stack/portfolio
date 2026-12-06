@@ -191,8 +191,7 @@
     // [half, start, length, extra height, share of time rising]
     const HITS = [["a", 0, .34, .38, .12], ["b", .32, .34, .85, .12]];   // like sound level bars: snap up, fall back
     const ONE = .32 + .34 + .08, REPEAT = 2, DUR = ONE * REPEAT;        // ta-DUM, ta-DUM, then rest
-    // every other letter swaps which half says "ta" and which says "DUM", so the word isn't symmetrical
-    const role = p => +p.dataset.l % 2 ? p.dataset.h.replace("a", "x").replace("b", "a").replace("x", "b") : p.dataset.h;
+    const role = p => p.dataset.h;                                       // same order in every letter
     // fast rise, hold-free smooth glide back that stops exactly at the original height (no overshoot)
     const env = (x, r) => x <= 0 || x >= 1 ? 0 : x < r ? 1 - (1 - x / r) ** 3 : (1 + Math.cos(Math.PI * (x - r) / (1 - r))) / 2;
     let t0 = null, running = false;
