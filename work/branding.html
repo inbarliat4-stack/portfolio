@@ -190,14 +190,17 @@
     const svg = g.closest("svg"), ps = [...g.children], BASE = 327;
     // [half, start, length, extra height, share of time rising]
     const HITS = [["a", 0, .34, .38, .12], ["b", .32, .34, .85, .12]];   // like sound level bars: snap up, fall back
-    const DUR = .32 + .34;
+    const ONE = .32 + .34 + .08, REPEAT = 2, DUR = ONE * REPEAT;        // ta-DUM, ta-DUM, then rest
+    // every other letter swaps which half says "ta" and which says "DUM", so the word isn't symmetrical
+    const role = p => +p.dataset.l % 2 ? p.dataset.h.replace("a", "x").replace("b", "a").replace("x", "b") : p.dataset.h;
     // fast rise, hold-free smooth glide back that stops exactly at the original height (no overshoot)
     const env = (x, r) => x <= 0 || x >= 1 ? 0 : x < r ? 1 - (1 - x / r) ** 3 : (1 + Math.cos(Math.PI * (x - r) / (1 - r))) / 2;
     let t0 = null, running = false;
     function draw(t) {
       ps.forEach(p => {
         let h = 0;
-        for (const [half, start, len, amp, r] of HITS) if (p.dataset.h.includes(half)) h += amp * env((t - start) / len, r);
+        const tt = t % ONE, rl = role(p);
+        for (const [half, start, len, amp, r] of HITS) if (rl.includes(half)) h += amp * env((tt - start) / len, r);
         p.setAttribute("transform", h ? `translate(0 ${BASE}) scale(1 ${(1 + h).toFixed(4)}) translate(0 ${-BASE})` : "");
       });
     }
