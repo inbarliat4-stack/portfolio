@@ -184,27 +184,35 @@
   <script src="../site.js"></script>
   <script id="omr-motion">
   (() => {
-    // Omriginal on a steady beat: 1-2, 1-2. On "1" the first half of every letter grows,
-    // on "2" the second half answers. Even, continuous, all letters together.
+    // Omriginal on a 1-2 beat: on "1" the first half of every letter grows, on "2" the second half answers.
+    // Plays four counts of 1-2 when it first scrolls into view, then rests on the logo. Click to play again.
     const g = document.getElementById("omr-eq"); if (!g) return;
-    const ps = [...g.children], BASE = 327;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const BEAT = .42, AMP = .5, LEN = .36;                    // seconds per count, extra height, pulse length
+    const svg = g.closest("svg"), ps = [...g.children], BASE = 327;
+    const BEAT = .42, AMP = .5, LEN = .36, COUNTS = 4, DUR = BEAT * 2 * COUNTS;
     // quick rise, then a smooth glide back that stops exactly at the original height (no overshoot)
     const bump = x => x <= 0 || x >= 1 ? 0 : x < .3 ? 1 - (1 - x / .3) ** 3 : (1 + Math.cos(Math.PI * (x - .3) / .7)) / 2;
-    let vis = true, t0 = null;
-    new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(g.closest("svg"));
-    function tick(now) {
-      requestAnimationFrame(tick); if (!vis) return;
-      t0 ??= now; const t = ((now - t0) / 1000) % (BEAT * 2);
-      const one = AMP * bump(t / LEN), two = AMP * bump((t - BEAT) / LEN);
+    let t0 = null, running = false;
+    function draw(t) {
+      const c = t % (BEAT * 2), one = AMP * bump(c / LEN), two = AMP * bump((c - BEAT) / LEN);
       ps.forEach(p => {
-        const half = p.dataset.h;
-        const h = (half.includes("a") ? one : 0) + (half.includes("b") ? two : 0);
-        p.setAttribute("transform", `translate(0 ${BASE}) scale(1 ${(1 + h).toFixed(4)}) translate(0 ${-BASE})`);
+        const half = p.dataset.h, h = (half.includes("a") ? one : 0) + (half.includes("b") ? two : 0);
+        p.setAttribute("transform", h ? `translate(0 ${BASE}) scale(1 ${(1 + h).toFixed(4)}) translate(0 ${-BASE})` : "");
       });
     }
-    requestAnimationFrame(tick);
+    function tick(now) {
+      t0 ??= now; const t = (now - t0) / 1000;
+      if (t >= DUR) { draw(0); running = false; return; }
+      draw(t); requestAnimationFrame(tick);
+    }
+    function play() { if (running) return; running = true; t0 = null; requestAnimationFrame(tick); }
+    svg.style.cursor = "pointer"; svg.setAttribute("tabindex", "0");
+    svg.setAttribute("aria-label", svg.getAttribute("aria-label") + ". Click to play");
+    svg.addEventListener("click", play);
+    svg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); play(); } }, { threshold: .6 });
+      io.observe(svg);
+    }
   })();
   </script>
 </body>
