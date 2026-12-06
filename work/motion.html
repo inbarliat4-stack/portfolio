@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion Design in Code · Liat Inbar Reis</title>
+  <meta name="description" content="Ads and screen loops drawn frame by frame in code: a KPI celebration, a recruitment ad and a product teaser, with a scrubbable player and the rendered MP4s.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="icon" href="../assets/favicon-48.png" sizes="48x48">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#4f46e5">
+  <meta property="og:title" content="Motion Design in Code · Liat Inbar Reis">
+  <meta property="og:description" content="Ads and screen loops drawn frame by frame in code: a KPI celebration, a recruitment ad and a product teaser, with a scrubbable player and the rendered MP4s.">
+  <meta property="og:image" content="https://inbarliat4-stack.github.io/portfolio/assets/motion/cover.jpg">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">Li</span>Liat Inbar Reis</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" aria-current="page">Work</a>
+        <a href="../about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← All work</a>
+        <p class="eyebrow">Motion design · Built in code</p>
+        <h1 class="display">Motion Design in Code</h1>
+        <p class="lead">Ads and screen loops where every frame is drawn by code, not keyframed in a timeline. One template can turn into many variants (a new number, a new team, a new language) without opening an animation app.</p>
+        <p class="lead">I use this approach for social ads, recruitment campaigns and KPI screens. The three pieces here use fictional brands, and you can scrub through them frame by frame.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Motion designer and developer · concept, design, animation, render pipeline</dd></div>
+          <div><dt>Formats</dt><dd>1:1 and 9:16 · 30 fps · H.264 MP4 for Meta and TikTok</dd></div>
+          <div><dt>Tools</dt><dd>HTML Canvas, JavaScript, Playwright, FFmpeg, Claude Code</dd></div>
+          <div><dt>Status</dt><dd><span class="tag concept">Fictional brands</span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="showcase">
+          <iframe src="demos/motion/index.html" title="Motion player: three looping pieces with a timeline" loading="lazy" style="width:100%;max-width:560px;aspect-ratio:4/5;min-height:440px;border:0;border-radius:16px;background:#0f0f12"></iframe>
+          <div class="side">
+            <p class="eyebrow">Try it now</p>
+            <h2 class="h3">Pause, scrub, check any frame.</h2>
+            <p>Each piece is a function of time. Drag the timeline and the frame you see is exactly the frame that ends up in the exported video, so motion can be reviewed like a design, one frame at a time.</p>
+            <p class="note">Kite Studio and Tova are fictional brands made for this portfolio.</p>
+            <div class="actions" style="margin-top:20px">
+              <a class="btn primary" href="demos/motion/index.html" target="_blank" rel="noopener">See full screen <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="case-study" style="padding-top:24px;scroll-margin-top:72px">
+      <div class="wrap">
+        <div class="chapter">
+          <div class="label">Why code</div>
+          <div class="content">
+            <h2 class="h3">Motion that scales like a design system</h2>
+            <p>Marketing teams need the same ad in many versions: daily targets that change every day, roles that open and close, two languages, square and vertical. In a timeline tool, every version is manual work, and small mistakes slip through.</p>
+            <p>When an animation is code, the text, numbers, colours and timing are data. A new version is a new set of values, and every one of them renders exactly the same way.</p>
+            <ul>
+              <li><strong>Variants for free</strong>: one template becomes daily, weekly and per-team versions.</li>
+              <li><strong>Exact text</strong>: real fonts and real right-to-left text, never a blurry or broken rendering of the brand.</li>
+              <li><strong>Reviewable</strong>: anyone can stop on frame 72 and comment on it.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="label">The pieces</div>
+          <div class="content">
+            <h2 class="h3">Three briefs, three kinds of motion</h2>
+            <div class="deliv">
+              <article><span class="k">Internal · KPI</span><h3>Target reached</h3><p>A celebration loop for the sales-floor screen. A ring fills, bursts into particles and hands over to kinetic type. The number and label are inputs.</p></article>
+              <article><span class="k">Recruitment · Social</span><h3>We&rsquo;re hiring</h3><p>Questions swap behind masks while colour blocks wipe the frame. A kite pulls the eye to the call to action. Built for the first second in the feed.</p></article>
+              <article><span class="k">Product · Launch</span><h3>Tova teaser</h3><p>The product&rsquo;s real UI (the daily number, the ring, the spending bars) animates into the logo, so the ad and the app read as one brand.</p></article>
+              <article><span class="k">Loop</span><h3>Seamless by design</h3><p>Every piece ends on its first frame, so it loops on screens and in feeds without a visible cut.</p></article>
+            </div>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="label">Pipeline</div>
+          <div class="content">
+            <h2 class="h3">From brief to MP4</h2>
+            <div class="steps flow">
+              <div class="step"><h3>Deconstruct</h3><p>Break the static design into layers: type, shapes, numbers, brand marks.</p></div>
+              <div class="step"><h3>Choreograph</h3><p>Write the timing as a beat sheet: what moves, when, and which easing. The hook lands in the first second.</p></div>
+              <div class="step"><h3>Code each frame</h3><p>Every frame is a pure function of time, built with easing curves and seeded randomness, so the same time always gives the same frame.</p></div>
+              <div class="step"><h3>Review by scrubbing</h3><p>Stakeholders scrub to the exact frame they want to comment on. No exports needed for review.</p></div>
+              <div class="step"><h3>Render</h3><p>A headless browser draws each frame at 1080&times;1080 and FFmpeg encodes H.264 at 30 fps, ready for Meta and TikTok.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="label">Output</div>
+          <div class="content">
+            <h2 class="h3">The rendered files</h2>
+            <p>These MP4s were rendered from the same code as the player above. Each is 6 seconds and under 350&nbsp;KB.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+              <figure style="margin:0"><video src="../assets/motion/target-reached.mp4" autoplay muted loop playsinline preload="metadata" style="width:100%;border-radius:12px;display:block"></video><figcaption class="muted" style="font-size:13px;margin-top:8px">Target reached · <a href="../assets/motion/target-reached.mp4" download>MP4</a></figcaption></figure>
+              <figure style="margin:0"><video src="../assets/motion/were-hiring.mp4" autoplay muted loop playsinline preload="metadata" style="width:100%;border-radius:12px;display:block"></video><figcaption class="muted" style="font-size:13px;margin-top:8px">We&rsquo;re hiring · <a href="../assets/motion/were-hiring.mp4" download>MP4</a></figcaption></figure>
+              <figure style="margin:0"><video src="../assets/motion/tova-launch.mp4" autoplay muted loop playsinline preload="metadata" style="width:100%;border-radius:12px;display:block"></video><figcaption class="muted" style="font-size:13px;margin-top:8px">Product launch · <a href="../assets/motion/tova-launch.mp4" download>MP4</a></figcaption></figure>
+            </div>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="label">Craft notes</div>
+          <div class="content">
+            <h2 class="h3">What makes it feel designed</h2>
+            <ul>
+              <li><strong>Easing with intent</strong>: ease-out for arrivals, ease-in for exits, a little overshoot only on moments that celebrate.</li>
+              <li><strong>A hook in the first second</strong>: something moves at frame 0, because people decide to scroll on in under a second.</li>
+              <li><strong>One focal point at a time</strong>: each beat moves one thing, and the rest holds still.</li>
+              <li><strong>Readable at a glance</strong>: every line of text holds long enough to read twice, also with the sound off.</li>
+              <li><strong>Accessible</strong>: the player respects reduced-motion settings and starts paused for people who ask for less motion.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <a class="next-cs" href="layers.html">
+          <div><p class="eyebrow" style="margin-bottom:8px">Next</p><span class="h3">Layers</span></div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div><p class="eyebrow">Contact</p><h2 class="h2">Let's <em>talk.</em></h2></div>
+      <div class="links">
+        <a href="mailto:inbarliat4@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/liat-inbar-reis-18854147/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/inbarliat4-stack" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../site.js"></script>
+</body>
+</html>

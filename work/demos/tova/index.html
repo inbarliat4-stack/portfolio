@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tova · concept prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0e8;--card:#fff;--ink:#11231c;--ink-2:#4f5e57;--ink-3:#8b958f;--line:#e5e1d6;
+  --g:#0d3b2e;--g2:#16573f;--mint:#c8f0d8;--mint-2:#e6f7ec;--sun:#ffcf6e;--coral:#e5603f;--coral-soft:#fde9e3;--sky:#dbe8ff;
+  font-family:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#e9e6de;color:var(--ink);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.45}
+button{font:inherit;cursor:pointer;color:inherit}
+/* device: full screen on phones, framed 390x844 on wider viewports */
+.device{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}
+@media (min-width:501px){
+  body{display:grid;place-items:center;background:#e9e6de}
+  .frame{width:414px;height:868px;border-radius:60px;background:#111;padding:12px;box-shadow:0 0 0 2px #333 inset}
+  .device{width:390px;height:844px;border-radius:48px}
+}
+@media (max-width:500px){.frame{width:100%;height:100%}}
+.sb{position:absolute;top:0;left:0;right:0;height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 38px;font-weight:700;font-size:15px;z-index:20}
+.sb i{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000}
+.sb b{display:flex;gap:5px;align-items:center}
+.screen{position:absolute;inset:0;padding:56px 20px 100px;overflow-y:auto;scrollbar-width:none;transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.screen::-webkit-scrollbar{display:none}
+.screen.hide{opacity:0;transform:translateX(24px);pointer-events:none}
+h1{font-size:26px;line-height:1.15;letter-spacing:-.03em;margin:0;font-weight:800}
+h2{font-size:17px;margin:0;letter-spacing:-.01em;font-weight:700}
+.muted{color:var(--ink-3)}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-top:12px}
+/* onboarding */
+.ob{display:flex;flex-direction:column;padding-bottom:28px}
+.dots{display:flex;gap:6px;margin:10px 0 28px}.dots i{height:4px;flex:1;border-radius:4px;background:#d8d3c6}.dots i.on{background:var(--g)}
+.ob p.lead{color:var(--ink-2);font-size:15px;margin:10px 0 22px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid transparent;border-radius:18px;padding:14px 16px;margin-bottom:10px;transition:.15s}
+.choice .e{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;flex:none}
+.choice b{display:block;font-size:15px}.choice small{color:var(--ink-3)}
+.choice.on{border-color:var(--g);box-shadow:0 6px 18px -10px rgb(13 59 46/.5)}
+.cta{margin-top:auto;width:100%;height:54px;border:0;border-radius:18px;background:var(--g);color:#fff;font-weight:700;font-size:16px;transition:.15s}
+.cta:disabled{background:#b9c3bd}
+.cta.ghost{background:none;color:var(--g);height:44px;margin-top:6px}
+.field{background:#fff;border-radius:18px;padding:16px;margin-bottom:10px}
+.field label{display:flex;justify-content:space-between;font-weight:600}
+.field output{font-weight:800;font-size:18px}
+input[type=range]{width:100%;accent-color:var(--g);margin-top:10px}
+.preview{background:var(--g);color:#fff;border-radius:22px;padding:18px;margin:6px 0 18px}
+.preview small{opacity:.7}.preview .big{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.bank{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:14px;margin-bottom:8px}
+.bank i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.bank span{flex:1;font-weight:600}
+.lock{display:flex;gap:10px;font-size:12.5px;color:var(--ink-2);background:var(--mint-2);padding:12px;border-radius:14px;margin:8px 0 16px}
+/* home */
+.top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-weight:800}
+.hero{background:var(--g);color:#fff;border-radius:28px;padding:22px;position:relative;overflow:hidden}
+.hero small{opacity:.75;font-weight:500}
+.hero .big{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:6px 0 4px}
+.hero .big sup{font-size:24px;vertical-align:22px;margin-right:2px}
+.hero p{margin:0;opacity:.85;font-size:13px}
+.ring{position:absolute;right:18px;top:18px;width:74px;height:74px}
+.bar3{display:flex;gap:6px;margin-top:16px}.bar3 div{flex:1;background:rgb(255 255 255/.1);border-radius:14px;padding:10px}
+.bar3 small{display:block;font-size:11px}.bar3 b{font-size:15px}
+.nudge{display:flex;gap:12px;align-items:flex-start;background:var(--sun);border-radius:20px;padding:14px 16px;margin-top:12px}
+.nudge b{display:block}.nudge p{margin:2px 0 8px;font-size:13px;color:#5b4613}
+.nudge .row{display:flex;gap:8px}
+.pill{border:0;border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px;background:var(--ink);color:#fff}
+.pill.l{background:rgb(255 255 255/.55);color:var(--ink)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 2px}
+.sec a{color:var(--g2);font-weight:700;font-size:13px;text-decoration:none}
+.tx{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #f0ede6}
+.tx:last-child{border:0}
+.tx i{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-style:normal;font-size:18px;flex:none}
+.tx div{flex:1}.tx b{display:block;font-size:14px}.tx small{color:var(--ink-3);font-size:12px}
+.tx .amt{font-weight:800}
+.bill{display:flex;gap:10px;overflow-x:auto;margin:10px -20px 0;padding:0 20px;scrollbar-width:none}
+.bill::-webkit-scrollbar{display:none}
+.bill div{flex:none;width:118px;background:#fff;border-radius:18px;padding:14px}
+.bill small{color:var(--ink-3);font-size:11.5px;display:block}.bill b{font-size:16px}
+.bill .d{display:inline-block;font-size:11px;font-weight:700;background:var(--sky);color:#24467f;border-radius:6px;padding:2px 6px;margin-bottom:8px}
+/* spending */
+.seg{display:flex;background:#e2ddd1;border-radius:14px;padding:4px;margin:12px 0}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:8px;font-weight:700;color:var(--ink-2)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgb(0 0 0/.06)}
+.cat{margin:14px 0}
+.cat .h{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.cat .h span{color:var(--ink-3);font-weight:600;font-size:13px}
+.track{height:10px;background:#efebe3;border-radius:10px;margin-top:8px;position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:10px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.insight{background:var(--coral-soft);border-radius:22px;padding:16px;margin-top:12px}
+.insight .t{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:800;color:var(--coral);text-transform:uppercase;letter-spacing:.05em}
+.insight p{margin:6px 0 12px;font-size:14px}
+.insight .row{display:flex;gap:8px}
+.insight .pill.l{background:#fff}
+/* goals */
+.goal{background:#fff;border-radius:26px;padding:20px;margin-top:12px}
+.goal .gh{display:flex;gap:12px;align-items:center}
+.goal .gh i{width:48px;height:48px;border-radius:16px;background:var(--sky);display:grid;place-items:center;font-size:24px;font-style:normal}
+.gbar{height:14px;border-radius:14px;background:#efebe3;margin:16px 0 8px;overflow:hidden}
+.gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),#3fae7a);border-radius:14px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.gmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+.streak{display:flex;justify-content:space-between;margin-top:16px}
+.streak div{width:36px;text-align:center;font-size:11px;color:var(--ink-3);font-weight:700}
+.streak span{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#efebe3;margin-bottom:4px;font-size:15px}
+.streak .on span{background:var(--mint);color:var(--g)}
+.streak .today span{outline:2px dashed var(--g2);outline-offset:2px}
+.amounts{display:flex;gap:8px;margin-top:14px}
+.amounts button{flex:1;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 0;font-weight:800}
+.amounts button.on{border-color:var(--g);background:var(--mint-2)}
+/* tab bar */
+.tabs{position:absolute;left:0;right:0;bottom:0;height:86px;background:rgb(255 255 255/.92);backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:10px 20px 0;border-top:1px solid var(--line);z-index:10;transition:transform .35s}
+.tabs.hide{transform:translateY(100%)}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--ink-3);width:72px}
+.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--g)}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:5px;background:#111;z-index:30}
+/* sheet + toast */
+.scrim{position:absolute;inset:0;background:rgb(10 20 16/.35);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:28px 28px 0 0;padding:12px 20px 34px;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:41}
+.sheet.on{transform:none}
+.sheet .grab{width:40px;height:5px;border-radius:5px;background:#cfc9bc;margin:0 auto 16px}
+.toast{position:absolute;left:20px;right:20px;top:58px;background:var(--ink);color:#fff;border-radius:18px;padding:14px 16px;display:flex;gap:10px;align-items:center;transform:translateY(calc(-100% - 90px));transition:transform .4s cubic-bezier(.2,.7,.2,1);z-index:50;font-weight:600}
+.toast.on{transform:none}
+.confetti{position:absolute;inset:0;pointer-events:none;z-index:45}
+.restart{position:absolute;right:20px;top:56px;z-index:15;border:0;background:rgb(0 0 0/.06);border-radius:99px;padding:5px 10px;font-size:11px;font-weight:700;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="frame"><div class="device" id="dev">
+  <div class="sb"><span>9:41</span><i></i><b><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/></svg></b></div>
+
+  <!-- ONBOARDING 1 -->
+  <section class="screen ob" id="ob1">
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <h1>What would make money feel calmer right now?</h1>
+    <p class="lead">Pick one. Tova builds your plan around it, and you can change it any time.</p>
+    <div id="goals"></div>
+    <button class="cta" id="ob1n" disabled>Continue</button>
+  </section>
+  <!-- ONBOARDING 2 -->
+  <section class="screen ob hide" id="ob2">
+    <div class="dots"><i class="on"></i><i class="on"></i><i></i></div>
+    <h1>Roughly is fine.</h1>
+    <p class="lead">Two numbers are enough to start. Tova fixes them once your account is connected.</p>
+    <div class="field"><label>Monthly income <output id="incO"></output></label><input type="range" id="inc" min="6000" max="30000" step="500" value="14500"></div>
+    <div class="field"><label>Fixed bills <output id="fixO"></output></label><input type="range" id="fix" min="1000" max="15000" step="250" value="7250"><small class="muted">Rent, utilities, phone, subscriptions</small></div>
+    <div class="preview"><small>That leaves about</small><div class="big" id="prevO"></div><small id="prevS"></small></div>
+    <button class="cta" id="ob2n">Looks right</button>
+  </section>
+  <!-- ONBOARDING 3 -->
+  <section class="screen ob hide" id="ob3">
+    <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <h1>Connect an account, or try it first.</h1>
+    <p class="lead">Read-only access. Tova can see transactions, but can never move money without you.</p>
+    <div class="bank"><i style="background:#1e3a8a">H</i><span>Harbor Bank</span><b class="muted">›</b></div>
+    <div class="bank"><i style="background:#b4232a">M</i><span>Meridian</span><b class="muted">›</b></div>
+    <div class="bank"><i style="background:#0f766e">P</i><span>Pinecrest Credit</span><b class="muted">›</b></div>
+    <div class="lock"><span>🔒</span><span>Open-banking connection, encrypted end to end. Disconnect in one tap from Settings.</span></div>
+    <button class="cta" id="ob3n">Try with demo data</button>
+    <button class="cta ghost" id="ob3b">Back</button>
+  </section>
+
+  <!-- TODAY -->
+  <section class="screen hide" id="today">
+    <div class="top"><div><small class="muted">Wednesday, 10 Dec</small><h2>Hi Noa</h2></div><div class="avatar">N</div></div>
+    <div class="hero">
+      <small>Safe to spend today</small>
+      <div class="big"><sup>₪</sup><span id="safe">0</span></div>
+      <p id="safeNote">After bills and your goal. 21 days left this month.</p>
+      <svg class="ring" viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" stroke="rgb(255 255 255/.15)" stroke-width="8" fill="none"/><circle id="ringC" cx="37" cy="37" r="31" stroke="#c8f0d8" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="195" transform="rotate(-90 37 37)" style="transition:stroke-dashoffset 1s .2s"/><text x="37" y="41" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" id="ringT">0%</text></svg>
+      <div class="bar3"><div><small>Spent</small><b id="spentO"></b></div><div><small>Bills left</small><b>₪2,140</b></div><div><small>To goal</small><b id="toGoal"></b></div></div>
+    </div>
+    <div class="nudge" id="nudge"><span style="font-size:22px">☀️</span><div><b>You spent ₪96 less than planned this week</b><p>Move it to your goal, or keep it as a cushion?</p><div class="row"><button class="pill" id="moveN">Move ₪96</button><button class="pill l" id="keepN">Keep it</button></div></div></div>
+    <div class="sec"><h2>Coming up</h2><a href="#">All bills</a></div>
+    <div class="bill"><div><span class="d">Fri</span><small>Phone</small><b>₪59</b></div><div><span class="d">15 Dec</span><small>Electricity</small><b>₪310</b></div><div><span class="d">20 Dec</span><small>Streaming</small><b>₪49</b></div><div><span class="d">1 Jan</span><small>Rent</small><b>₪4,600</b></div></div>
+    <div class="sec"><h2>Recent</h2><a href="#">See all</a></div>
+    <div class="card" style="padding:6px 16px" id="txList"></div>
+  </section>
+
+  <!-- SPENDING -->
+  <section class="screen hide" id="spend">
+    <div class="top"><h1>Spending</h1></div>
+    <div class="seg"><button class="on">This month</button><button>Last month</button></div>
+    <div class="insight" id="insight"><div class="t">● Heads up</div><p><b>Food delivery is up 34%</b> compared to last month, mostly on weeknights. Want a soft limit? Tova will nudge you, never block you.</p><div class="row"><button class="pill" id="capBtn">Set ₪500 limit</button><button class="pill l" id="capNo">Not now</button></div></div>
+    <div class="card" id="cats"></div>
+  </section>
+
+  <!-- GOALS -->
+  <section class="screen hide" id="goalsS">
+    <div class="top"><h1>Goals</h1><button class="pill l" style="background:#fff">+ New</button></div>
+    <div class="goal">
+      <div class="gh"><i id="gIcon">🛟</i><div><h2 id="gName">Emergency fund</h2><small class="muted" id="gSub">3 months of bills · target ₪21,750</small></div></div>
+      <div class="gbar"><i id="gFill" style="width:0"></i></div>
+      <div class="gmeta"><span><b id="gHave"></b> saved</span><span id="gPct"></span></div>
+      <div class="streak" id="streak"></div>
+      <p class="muted" style="font-size:12.5px;margin:12px 0 0">A small move every week counts. Missing a week doesn't reset anything.</p>
+    </div>
+    <div class="goal">
+      <h2>Add to this goal</h2>
+      <div class="amounts" id="amts"><button>₪50</button><button class="on">₪100</button><button>₪250</button></div>
+      <button class="cta" id="addBtn" style="margin-top:14px">Move ₪100 now</button>
+    </div>
+  </section>
+
+  <nav class="tabs hide" id="tabs">
+    <button class="on" data-s="today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
+    <button data-s="spend"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Spending</button>
+    <button data-s="goalsS"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Goals</button>
+  </nav>
+  <button class="restart" id="restart" hidden>↺ Restart</button>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetC"></div></div>
+  <div class="toast" id="toast"><span id="toastI">✓</span><span id="toastT"></span></div>
+  <canvas class="confetti" id="cf"></canvas>
+  <div class="home-ind"></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>"₪"+Math.round(n).toLocaleString("en-US");
+const GOALS=[
+  {k:"ef",e:"🛟",bg:"#dbe8ff",t:"Build a safety net",s:"Cover surprises without stress",name:"Emergency fund",sub:m=>`3 months of bills · target ${fmt(m*3)}`},
+  {k:"trip",e:"✈️",bg:"#ffe7c2",t:"Save for something big",s:"A trip, a laptop, a course",name:"Japan trip",sub:()=>"Spring · target ₪12,000"},
+  {k:"debt",e:"💳",bg:"#fde3dc",t:"Clear a credit card",s:"Pay it down, then stay clear",name:"Clear the Visa",sub:()=>"Balance ₪6,400 · done by June"},
+  {k:"calm",e:"🌿",bg:"#d9f2e3",t:"Just stop worrying",s:"Know what's okay to spend",name:"Monthly cushion",sub:()=>"₪1,500 buffer every month"}];
+const S={goal:null,inc:14500,fix:7250,saved:4380,spent:3110,day:10,days:31,cap:false};
+const goalMonthly=()=>Math.round((S.inc-S.fix)*0.15/50)*50;
+const left=()=>S.inc-S.fix-goalMonthly()-S.spent;
+const safe=()=>Math.max(0,left()/(S.days-S.day+1));
+
+// onboarding 1
+$("#goals").innerHTML=GOALS.map((g,i)=>`<button class="choice" data-i="${i}"><span class="e" style="background:${g.bg}">${g.e}</span><span><b>${g.t}</b><small>${g.s}</small></span></button>`).join("");
+document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("on"));b.classList.add("on");S.goal=GOALS[b.dataset.i];$("#ob1n").disabled=false});
+function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("hide",s.id!==id));const app=["today","spend","goalsS"].includes(id);
+  $("#tabs").classList.toggle("hide",!app);$("#restart").hidden=!app;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.s===id));
+  if(id==="today")renderToday();if(id==="spend")renderSpend();if(id==="goalsS")renderGoal();$("#"+id).scrollTop=0}
+$("#ob1n").onclick=()=>go("ob2");
+// onboarding 2
+function upd(){S.inc=+$("#inc").value;S.fix=+$("#fix").value;$("#incO").textContent=fmt(S.inc);$("#fixO").textContent=fmt(S.fix);
+  const free=S.inc-S.fix;$("#prevO").textContent=fmt(free)+" / month";$("#prevS").textContent=free>0?`We'd suggest ${fmt(goalMonthly())} a month toward your goal, and the rest is yours to spend.`:"Your bills are higher than your income. Tova will help you find room first.";
+  $("#ob2n").disabled=free<=0}
+$("#inc").oninput=$("#fix").oninput=upd;upd();
+$("#ob2n").onclick=()=>go("ob3");$("#ob3b").onclick=()=>go("ob2");
+$("#ob3n").onclick=()=>{go("today");toast("👋","Demo data loaded. Nothing here is real.")};
+
+// count-up
+function count(el,to,pre="",dur=900){const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(to*e).toLocaleString("en-US");if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const TX=[["🛒","#e6f7ec","Shufersal","Groceries · today",-186],["☕","#fff1d6","Café Lavan","Coffee · today",-18],["🍜","#fde3dc","Wolt","Food delivery · yesterday",-92],["💼","#dbe8ff","Salary · Kite Studio","Income · 9 Dec",S.inc],["🚌","#efe9ff","Rav-Kav top-up","Transport · 8 Dec",-50]];
+function renderToday(){count($("#safe"),safe());$("#spentO").textContent=fmt(S.spent);$("#toGoal").textContent=fmt(goalMonthly());
+  const used=S.spent/(S.inc-S.fix-goalMonthly());const pct=Math.min(100,Math.round(used*100));$("#ringC").style.strokeDashoffset=195*(1-pct/100);$("#ringT").textContent=pct+"%";
+  $("#safeNote").textContent=`After bills and your ${S.goal?S.goal.name.toLowerCase():"goal"}. ${S.days-S.day+1} days left this month.`;
+  $("#txList").innerHTML=TX.map(t=>`<div class="tx"><i style="background:${t[1]}">${t[0]}</i><div><b>${t[2]}</b><small>${t[3]}</small></div><span class="amt" style="color:${t[4]>0?"#16573f":"inherit"}">${t[4]>0?"+":"−"}${fmt(Math.abs(t[4]))}</span></div>`).join("")}
+$("#moveN").onclick=()=>{S.saved+=96;$("#nudge").style.display="none";toast("🎉","₪96 moved to "+(S.goal?S.goal.name:"your goal"));burst()};
+$("#keepN").onclick=()=>{$("#nudge").style.display="none";toast("👍","Kept as a cushion. Safe-to-spend stays the same.")};
+
+const CATS=[["Rent & bills",4600,4600,"#16573f"],["Groceries",980,1400,"#3fae7a"],["Food delivery",640,500,"#e5603f"],["Transport",310,450,"#6d8bd6"],["Fun",420,700,"#c89b2f"],["Other",160,400,"#a5aca8"]];
+function renderSpend(){$("#cats").innerHTML=CATS.map(c=>{const over=c[1]>c[2];return `<div class="cat"><div class="h">${c[0]}<span style="${over?"color:var(--coral)":""}">${fmt(c[1])} of ${fmt(c[2])}${over?" · over":""}</span></div><div class="track"><i style="width:0;background:${c[3]}" data-w="${Math.min(100,c[1]/c[2]*100)}"></i></div></div>`}).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".track i").forEach(i=>i.style.width=i.dataset.w+"%")));
+  if(S.cap)$("#insight").style.display="none"}
+$("#capBtn").onclick=()=>openSheet(`<h1 style="font-size:22px">A soft limit, not a wall</h1><p class="muted" style="margin:8px 0 16px">When you reach 80% of ₪500 on food delivery, Tova sends one gentle note. Your card keeps working.</p>
+  <div class="card" style="margin:0 0 16px"><div class="cat" style="margin:0"><div class="h">Food delivery<span>₪640 of ₪500</span></div><div class="track"><i style="width:100%;background:var(--coral)"></i></div></div><small class="muted">This month is already over, so the limit starts on 1 January.</small></div>
+  <button class="cta" onclick="S.cap=true;closeSheet();renderSpend();toast('🌿','Limit set from January. You can edit it any time.')">Start in January</button><button class="cta ghost" onclick="closeSheet()">Cancel</button>`);
+$("#capNo").onclick=()=>{$("#insight").style.display="none";toast("👌","Got it. Tova won't ask again this month.")};
+
+function renderGoal(){const g=S.goal||GOALS[0];$("#gIcon").textContent=g.e;$("#gIcon").style.background=g.bg;$("#gName").textContent=g.name;$("#gSub").textContent=g.sub(S.fix);
+  const target={ef:S.fix*3,trip:12000,debt:6400,calm:1500}[g.k];const pct=Math.min(100,S.saved/target*100);
+  $("#gHave").textContent=fmt(S.saved);$("#gPct").textContent=Math.round(pct)+"% · "+fmt(Math.max(0,target-S.saved))+" to go";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$("#gFill").style.width=pct+"%"));
+  const wk=["W1","W2","W3","W4","W5","W6","Now"],on=[1,1,0,1,1,1,S.addedNow?1:0];
+  $("#streak").innerHTML=wk.map((w,i)=>`<div class="${on[i]?"on":""} ${i==6?"today":""}"><span>${on[i]?"✓":i==6?"+":"·"}</span>${w}</div>`).join("")}
+let amt=100;document.querySelectorAll("#amts button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#amts button").forEach(x=>x.classList.remove("on"));b.classList.add("on");amt=+b.textContent.slice(1);$("#addBtn").textContent=`Move ₪${amt} now`});
+$("#addBtn").onclick=()=>{S.saved+=amt;S.addedNow=1;renderGoal();burst();toast("🎉",`₪${amt} added. That's 6 of the last 7 weeks.`)};
+
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>go(b.dataset.s));
+$("#restart").onclick=()=>{location.reload()};
+function openSheet(h){$("#sheetC").innerHTML=h;$("#sheet").classList.add("on");$("#scrim").classList.add("on")}
+function closeSheet(){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on")}
+$("#scrim").onclick=closeSheet;
+let tt;function toast(i,t){$("#toastI").textContent=i;$("#toastT").textContent=t;$("#toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("#toast").classList.remove("on"),2600)}
+function burst(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("#cf"),d=$("#dev"),x=c.getContext("2d");c.width=d.clientWidth;c.height=d.clientHeight;
+  const cols=["#0d3b2e","#3fae7a","#ffcf6e","#e5603f","#c8f0d8"];const P=Array.from({length:90},()=>({x:c.width/2,y:c.height*.45,vx:(Math.random()-.5)*11,vy:-Math.random()*12-3,r:Math.random()*6+3,c:cols[Math.random()*5|0],a:Math.random()*6}));
+  let f=0;(function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<90)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
+// deep link for screenshots: ?s=today|spend|goalsS
+const q=new URLSearchParams(location.search).get("s");if(q){S.goal=GOALS[0];go(q)}else go("ob1");
+</script>
+</body>
+</html>

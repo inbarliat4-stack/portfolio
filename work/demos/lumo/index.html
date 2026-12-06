@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumo Assist · concept prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2ec; --surface:#fff; --ink:#0f1a2e; --ink-2:#4b5568; --ink-3:#8a93a5; --line:#e6e1d8;
+  --brand:#0e5e6f; --brand-2:#0a4754; --brand-soft:#e2f0f1; --alert:#d9482b; --alert-soft:#fdebe6;
+  --ok:#14804a; --ok-soft:#e2f4ea; --note:#6d28d9; --note-soft:#f1eaff;
+  --r:14px; font-family:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-width:960px}
+button{font:inherit;cursor:pointer}
+/* top bar */
+.bar{height:60px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:var(--surface);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#14889c,#0a4754);display:grid;place-items:center}
+.logo i::after{content:"";width:10px;height:10px;border-radius:50%;background:#ffd38a;box-shadow:0 0 0 3px rgb(255 211 138/.25)}
+.navl{display:flex;gap:22px;color:var(--ink-2);font-size:14px}
+.navl b{color:var(--ink);font-weight:600}
+.notes-t{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 8px 6px 14px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.sw{width:34px;height:20px;border-radius:99px;background:#d9d4cb;position:relative;transition:.2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgb(0 0 0/.2)}
+.notes-on .sw{background:var(--note)} .notes-on .sw::after{left:16px}
+/* layout */
+.main{flex:1;display:grid;grid-template-columns:1fr 440px;min-height:0}
+.trip{padding:28px 32px;overflow:auto}
+.trip h1{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}
+.trip .sub{color:var(--ink-3);margin:0 0 20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px;position:relative}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-bad{background:var(--alert-soft);color:var(--alert)} .st-ok{background:var(--ok-soft);color:var(--ok)} .st-wait{background:#fff3db;color:#946200}
+.leg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-top:16px}
+.leg .t{font-size:28px;font-weight:700;letter-spacing:-.02em} .leg .c{color:var(--ink-2);font-size:13px}
+.leg .r{text-align:right}
+.line{display:flex;align-items:center;gap:8px;color:var(--ink-3);font-size:12px;min-width:150px}
+.line::before,.line::after{content:"";flex:1;height:1px;background:var(--line)}
+.rowmeta{display:flex;gap:24px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2)}
+.rowmeta span b{display:block;color:var(--ink);font-weight:600}
+.strike .t{text-decoration:line-through;color:var(--ink-3)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini .card{margin:0;padding:16px}
+.mini h4{margin:0 0 4px;font-size:13px;color:var(--ink-3);font-weight:500}
+.mini p{margin:0;font-weight:600}
+.flash{animation:flash 1.2s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgb(20 128 74/.0)}30%{box-shadow:0 0 0 6px rgb(20 128 74/.25)}100%{box-shadow:0 0 0 0 rgb(20 128 74/0)}}
+/* chat */
+.chat{display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line);min-height:0}
+.ch-h{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#14889c,#0a4754);display:grid;place-items:center;flex:none}
+.av::after{content:"";width:12px;height:12px;border-radius:50%;background:#ffd38a}
+.av.h{background:#efe3d3;color:#7a4b14;font-weight:700;font-size:13px}
+.av.h::after{display:none}
+.ch-h b{display:block;font-size:15px} .ch-h small{color:var(--ink-3);font-size:12px}
+.ai-badge{margin-left:auto;font-size:11px;font-weight:600;color:var(--brand);background:var(--brand-soft);padding:3px 8px;border-radius:6px}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.msg{max-width:88%;position:relative;animation:in .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.msg.bot{align-self:flex-start}
+.msg.me{align-self:flex-end;background:var(--brand);color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px}
+.msg.human .bub{background:#fbf5ec;border-color:#efe3d3}
+.bub{background:#f6f4f0;border:1px solid #eeeae3;padding:11px 14px;border-radius:16px 16px 16px 4px}
+.bub p{margin:0} .bub p+p{margin-top:6px}
+.who{font-size:11px;color:var(--ink-3);margin:0 0 4px 2px}
+.src{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--brand);background:none;border:1px solid #cfe3e5;border-radius:99px;padding:3px 10px}
+.src:hover{background:var(--brand-soft)}
+.policy{margin-top:8px;font-size:12.5px;color:var(--ink-2);background:#fff;border-left:3px solid var(--brand);padding:8px 10px;border-radius:0 8px 8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;animation:in .35s .1s both}
+.chip{border:1px solid var(--brand);color:var(--brand);background:#fff;border-radius:99px;padding:7px 14px;font-weight:500;font-size:13px;transition:.15s}
+.chip:hover{background:var(--brand);color:#fff}
+.chip.ghost{border-color:var(--line);color:var(--ink-2)}
+.chip.ghost:hover{background:#f3f0ea;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;transition:.15s}
+.opt:hover{border-color:var(--brand);box-shadow:0 4px 14px -6px rgb(14 94 111/.35)}
+.opt b{font-size:14px} .opt .p{font-weight:600;color:var(--ok);font-size:13px}
+.opt small{color:var(--ink-3);grid-column:1/-1;font-size:12px}
+.opt .rec{grid-column:1/-1;justify-self:start;font-size:11px;font-weight:600;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:6px;margin-bottom:4px}
+.review{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:10px;overflow:hidden}
+.review dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:12px 14px;font-size:13px}
+.review dt{color:var(--ink-3)} .review dd{margin:0;font-weight:500}
+.review .acts{display:flex;gap:8px;padding:10px 14px;background:#faf8f4;border-top:1px solid var(--line)}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px}
+.btn.pri{background:var(--brand);color:#fff} .btn.pri:hover{background:var(--brand-2)}
+.btn.sec{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.handoff{background:#fff;border:1px dashed #d9c9b2;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:12.5px;color:var(--ink-2)}
+.handoff b{color:var(--ink);font-size:12px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+.handoff ul{margin:0;padding-left:16px}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:#f6f4f0;border-radius:16px;animation:in .2s both}
+.typing i{width:6px;height:6px;border-radius:50%;background:#a7a196;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.undo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:500}
+.undo button{background:none;border:0;color:var(--ok);font-weight:700;text-decoration:underline}
+.input{border-top:1px solid var(--line);padding:12px;display:flex;gap:8px}
+.input input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;outline:none}
+.input input:focus{border-color:var(--brand)}
+.disc{font-size:11px;color:var(--ink-3);text-align:center;padding:0 12px 10px}
+/* design notes */
+.n{display:none;position:absolute;z-index:5;width:22px;height:22px;border-radius:50%;background:var(--note);color:#fff;font-size:11px;font-weight:700;place-items:center;box-shadow:0 0 0 4px rgb(109 40 217/.18);cursor:help}
+.notes-on .n{display:grid}
+.n .tip{display:none;position:absolute;width:250px;background:#1d1433;color:#f2ecff;font-weight:400;font-size:12.5px;line-height:1.45;padding:10px 12px;border-radius:10px;top:28px;right:-8px;box-shadow:0 12px 30px -10px rgb(0 0 0/.4)}
+.n .tip b{display:block;color:#fff;margin-bottom:2px}
+.n:hover .tip,.n:focus .tip{display:block}
+.msg .n{right:-10px;top:-8px}
+.card>.n{right:-9px;top:-9px}
+.reset{position:absolute;right:16px;bottom:16px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="logo"><i></i>Lumo Air</div>
+  <nav class="navl"><span>Book</span><b>My trips</b><span>Check-in</span><span>Help</span></nav>
+  <button class="notes-t" id="notesBtn" aria-pressed="false">Design notes <span class="sw"></span></button>
+</header>
+<div class="main">
+  <section class="trip">
+    <h1>Lisbon, Friday</h1>
+    <p class="sub">Booking ref. K7Q2LM · 1 traveller · Maya Cohen</p>
+
+    <div class="card" id="flightCard">
+      <span class="n" tabindex="0">1<span class="tip"><b>The problem shows up on the page first</b>Customers usually come to chat because something broke. The trip page shows the cancellation before chat opens, so it never feels like news from a bot.</span></span>
+      <div id="flightBody"></div>
+    </div>
+
+    <div class="mini">
+      <div class="card"><h4>Seat</h4><p id="seat">14C · Aisle</p></div>
+      <div class="card"><h4>Bags</h4><p>1 × 23 kg checked</p></div>
+      <div class="card"><h4>Extras</h4><p>Vegetarian meal</p></div>
+    </div>
+  </section>
+
+  <aside class="chat" aria-label="Lumo Assist chat">
+    <div class="ch-h" id="chHead">
+      <span class="av" id="hAv"></span>
+      <div><b id="hName">Lumo Assist</b><small id="hSub">Usually solves rebooking in under 2 minutes</small></div>
+      <span class="ai-badge" id="hBadge">AI assistant</span>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <form class="input" id="form"><input id="txt" placeholder="Ask about your trip…" autocomplete="off" aria-label="Message"><button class="btn pri">Send</button></form>
+    <div class="disc">Lumo Assist can make mistakes. It always asks before changing your booking.</div>
+  </aside>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), log=$("#log");
+const FLIGHTS={
+  orig:{no:"LM 412",dep:"14:20",arr:"18:05",d:"Fri 12 Dec",via:"Direct · 4h 45m"},
+  a:{no:"LM 418",dep:"19:40",arr:"23:25",d:"Fri 12 Dec",via:"Direct · 4h 45m",tag:"Same day"},
+  b:{no:"LM 410",dep:"08:15",arr:"12:00",d:"Sat 13 Dec",via:"Direct · 4h 45m",tag:"Next morning"},
+  c:{no:"LM 236 + IB 3118",dep:"16:05",arr:"22:50",d:"Fri 12 Dec",via:"1 stop, Madrid · 7h 45m",tag:"Via Madrid"}
+};
+let state="cancelled", chosen=null, notes=false;
+
+function renderFlight(){
+  const f = chosen?FLIGHTS[chosen]:FLIGHTS.orig;
+  const st = state==="cancelled"?'<span class="status st-bad">Cancelled</span>'
+    : state==="refund"?'<span class="status st-wait">Refund in progress</span>'
+    : '<span class="status st-ok">Confirmed · rebooked</span>';
+  const note = state==="cancelled"?'<p style="margin:12px 0 0;color:var(--alert);font-size:13px">Cancelled due to crew shortage. You can rebook for free or get a full refund.</p>':
+    state==="refund"?'<p style="margin:12px 0 0;color:#946200;font-size:13px">€312.40 back to Visa ••4417 within 7–10 business days.</p>':'';
+  $("#flightBody").innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center"><b>${f.no} · ${f.d}</b>${st}</div>
+    <div class="leg ${state!=="ok"?"strike":""}">
+      <div><div class="t">${f.dep}</div><div class="c">Tel Aviv · TLV</div></div>
+      <div class="line">${f.via}</div>
+      <div class="r"><div class="t">${f.arr}</div><div class="c">Lisbon · LIS</div></div>
+    </div>${note}
+    <div class="rowmeta"><span>Terminal<b>3</b></span><span>Fare<b>Light + bag</b></span><span>Paid<b>€312.40</b></span></div>`;
+}
+
+const note=(n,title,body)=>notesHTML(n,title,body);
+function notesHTML(n,t,b){return `<span class="n" tabindex="0">${n}<span class="tip"><b>${t}</b>${b}</span></span>`}
+function scroll(){requestAnimationFrame(()=>log.scrollTop=log.scrollHeight)}
+function add(html,cls="bot",who){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=(who?`<p class="who">${who}</p>`:"")+html;log.appendChild(d);scroll();return d}
+function me(t){add(t,"me")}
+function clearChips(){log.querySelectorAll(".chips").forEach(c=>c.remove())}
+function chips(list){clearChips();const d=document.createElement("div");d.className="chips";
+  list.forEach(([label,fn,ghost])=>{const b=document.createElement("button");b.className="chip"+(ghost?" ghost":"");b.textContent=label;b.onclick=()=>{clearChips();me(label);fn()};d.appendChild(b)});
+  log.appendChild(d);scroll()}
+function bot(html,delay=700){return new Promise(r=>{const t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";log.appendChild(t);scroll();
+  setTimeout(()=>{t.remove();r(add(html,"bot","Lumo Assist"))},delay)})}
+
+async function start(){
+  log.innerHTML="";state="cancelled";chosen=null;renderFlight();setHuman(false);
+  await bot(`<div class="bub"><p>Hi Maya. Your flight <b>LM 412</b> to Lisbon on Friday was cancelled because of a crew shortage. I'm sorry, I know this changes your plans.</p>
+   <p>You're entitled to a <b>free rebooking</b> or a <b>full refund</b>. Which would you prefer?</p>
+   <button class="src" onclick="togglePolicy(this)">ⓘ Why am I entitled to this?</button></div>
+   ${notesHTML(2,"Say what happened, then what you can do","Lead with the facts and the customer's rights, then one clear question. No small talk while a trip is falling apart.")}`,900);
+  chips([["Rebook me",rebook],["Refund instead",refund],["Talk to a person",human,true]]);
+}
+window.togglePolicy=b=>{const n=b.nextElementSibling;if(n&&n.classList.contains("policy")){n.remove();return}
+  b.insertAdjacentHTML("afterend",`<div class="policy">From <b>Passenger rights, §4.2</b>: when Lumo Air cancels a flight, you can choose a free rebooking on the next available Lumo or partner flight, or a full refund of the unused ticket.<br><a href="#" onclick="return false" style="color:var(--brand)">Read the full policy ↗</a></div>`);
+  const m=b.closest(".msg");if(m&&!m.querySelector(".n.p")){m.insertAdjacentHTML("beforeend",`<span class="n p" tabindex="0" style="top:auto;bottom:-8px">3<span class="tip"><b>Show the source</b>Every rights claim links to the policy it comes from. Customers trust the answer more, and agents can check what the AI said.</span></span>`)}scroll()};
+
+async function rebook(){
+  await bot(`<div class="bub"><p>These flights have seats and keep your aisle seat and bag at no extra cost:</p>
+    <div class="opts">
+      ${opt("a",true)}${opt("b")}${opt("c")}
+    </div></div>${notesHTML(4,"Few options, with the trade-off spelled out","Three options, each with what you give up. The recommendation says why (it lands earliest), so it's a suggestion and not a push.")}`,1100);
+  chips([["Show me other days",others,true],["Actually, refund me",refund,true]]);
+}
+function opt(k,rec){const f=FLIGHTS[k];return `<button class="opt" onclick="pick('${k}')">${rec?'<span class="rec">Recommended · lands earliest, still direct</span>':""}<b>${f.d} · ${f.dep} → ${f.arr}</b><span class="p">€0</span><small>${f.no} · ${f.via}</small></button>`}
+async function others(){await bot(`<div class="bub"><p>Sunday and Monday also have direct flights with seats. Want me to show them, or is a different airport easier, like Porto?</p></div>`);
+  chips([["Back to Friday options",rebook],["Talk to a person",human,true]])}
+window.pick=async k=>{clearChips();log.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  const f=FLIGHTS[k];me(`${f.d}, ${f.dep}`);
+  await bot(`<div class="bub"><p>Here's what will change. Nothing is booked yet.</p>
+   <div class="review"><dl>
+     <dt>New flight</dt><dd>${f.no}, ${f.d}</dd>
+     <dt>Times</dt><dd>${f.dep} TLV → ${f.arr} LIS</dd>
+     <dt>Seat</dt><dd>${k==="c"?"Aisle, assigned at check-in":"14C · Aisle (kept)"}</dd>
+     <dt>Bag</dt><dd>1 × 23 kg (kept)</dd>
+     <dt>Cost</dt><dd style="color:var(--ok)">€0</dd>
+   </dl><div class="acts"><button class="btn pri" onclick="confirmRebook('${k}',this)">Confirm rebooking</button><button class="btn sec" onclick="this.closest('.msg').querySelectorAll('button').forEach(b=>b.disabled=true);rebook()">Change</button></div></div></div>
+   ${notesHTML(5,"The AI never acts on its own","Anything that changes a booking or money needs an explicit confirm, with a full summary of what changes and what stays the same.")}`,900);
+};
+window.confirmRebook=async(k,btn)=>{btn.closest(".msg").querySelectorAll("button").forEach(b=>b.disabled=true);me("Confirm rebooking");
+  state="ok";chosen=k;renderFlight();$("#flightCard").classList.add("flash");setTimeout(()=>$("#flightCard").classList.remove("flash"),1300);
+  if(k==="c")$("#seat").textContent="Aisle · at check-in";
+  await bot(`<div class="bub"><p>Done. You're on <b>${FLIGHTS[k].no}</b>, ${FLIGHTS[k].d} at ${FLIGHTS[k].dep}. Your new boarding pass is in My trips and I've emailed it to you.</p>
+   <div class="undo"><span>Changed your mind? You can undo for 15 minutes.</span><button onclick="undo()">Undo</button></div></div>
+   ${notesHTML(6,"Make it reversible","A short undo window lowers the stakes of trusting the assistant, and costs the airline almost nothing.")}`,800);
+  chips([["Do I get a meal voucher?",voucher,true],["That's all, thanks",bye,true]]);
+};
+window.undo=async()=>{clearChips();log.querySelectorAll(".undo button").forEach(b=>b.disabled=true);me("Undo");state="cancelled";chosen=null;$("#seat").textContent="14C · Aisle";renderFlight();
+  await bot(`<div class="bub"><p>Undone. Your original booking is back as it was, and the seat on the new flight is released. What would you like to do instead?</p></div>`);
+  chips([["Rebook me",rebook],["Refund instead",refund],["Talk to a person",human,true]])};
+async function voucher(){await bot(`<div class="bub"><p>Your new flight leaves more than 5 hours after the original, so yes: a <b>€15 meal voucher</b> is added to your booking. Show the QR code in My trips at any airport café.</p>
+  <button class="src" onclick="this.insertAdjacentHTML('afterend','<div class=policy>From <b>Passenger rights, §5.1</b>: meal vouchers for delays of 5 hours or more.</div>');this.disabled=true">ⓘ Source: Passenger rights §5.1</button></div>`);
+  chips([["That's all, thanks",bye,true]])}
+async function refund(){
+  await bot(`<div class="bub"><p>Here's the refund. Nothing happens until you confirm.</p>
+   <div class="review"><dl><dt>Amount</dt><dd>€312.40 (full fare and bag)</dd><dt>To</dt><dd>Visa ••4417, the card you paid with</dd><dt>When</dt><dd>7–10 business days</dd><dt>Booking</dt><dd style="color:var(--alert)">Will be cancelled, can't be undone</dd></dl>
+   <div class="acts"><button class="btn pri" onclick="confirmRefund(this)">Confirm refund</button><button class="btn sec" onclick="this.closest('.msg').querySelectorAll('button').forEach(b=>b.disabled=true);rebook()">See flights instead</button></div></div></div>
+   ${notesHTML(7,"Name the point of no return","Refunds can't be undone, so the summary says so in red, right next to the button, and offers a softer option.")}`,900);
+}
+window.confirmRefund=async b=>{b.closest(".msg").querySelectorAll("button").forEach(x=>x.disabled=true);me("Confirm refund");state="refund";renderFlight();
+  await bot(`<div class="bub"><p>Your refund of <b>€312.40</b> is on its way. You'll get an email when the bank releases it.</p></div>`);chips([["That's all, thanks",bye,true]])};
+function setHuman(on){$("#hAv").className="av"+(on?" h":"");$("#hAv").textContent=on?"DL":"";$("#hName").textContent=on?"Dana L. · Lumo Air team":"Lumo Assist";
+  $("#hSub").textContent=on?"Has your full conversation":"Usually solves rebooking in under 2 minutes";$("#hBadge").textContent=on?"Person":"AI assistant";$("#hBadge").style.cssText=on?"color:#7a4b14;background:#f6ecdd":""}
+async function human(){
+  await bot(`<div class="bub"><p>Of course. I'm connecting you with someone from our team. Wait time is about <b>4 minutes</b>.</p>
+   <div class="handoff"><b>What I'm passing on, so you don't repeat yourself</b><ul><li>LM 412 on Fri 12 Dec, cancelled (crew)</li><li>Entitled to free rebooking or full refund</li><li>No choice made yet</li></ul></div></div>
+   ${notesHTML(8,"A person is always one tap away","The handoff is offered from the first message, and the summary goes with it, so the customer never starts from zero.")}`,800);
+  chips([["Keep chatting with Lumo while I wait",rebook,true]]);
+  setTimeout(async()=>{if(state!=="cancelled")return;clearChips();setHuman(true);
+    add(`<div class="bub"><p>Hi Maya, I'm Dana. I can see the cancellation and your options. Do you have a time that works best for Friday?</p></div>`,"bot human","Dana L. · Lumo Air team");
+    chips([["Evening is fine",()=>{add(`<div class="bub"><p>Perfect, the 19:40 direct has your aisle seat free. Sending you the confirmation to approve now.</p></div>`,"bot human","Dana L. · Lumo Air team");setTimeout(()=>{setHuman(false);pick("a")},900)}],["Start over",start,true]])},4200);
+}
+async function bye(){await bot(`<div class="bub"><p>Have a good trip to Lisbon, Maya.</p></div>`);chips([["Restart demo",start,true]])}
+async function fallback(t){
+  await bot(`<div class="bub"><p>I'm not sure I understood "${t.replace(/[<>&]/g,"")}". I can help with this cancellation in a few ways:</p></div>
+   ${notesHTML(9,"Admit uncertainty, then offer a way forward","When confidence is low the assistant says so and offers concrete next steps, instead of guessing.")}`);
+  chips([["Rebook me",rebook],["Refund instead",refund],["Talk to a person",human,true]]);
+}
+$("#form").onsubmit=e=>{e.preventDefault();const t=$("#txt").value.trim();if(!t)return;$("#txt").value="";clearChips();me(t.replace(/[<>&]/g,""));
+  const s=t.toLowerCase();
+  if(/refund|money|cancel my|back/.test(s))refund();
+  else if(/rebook|flight|another|later|tomorrow|evening|morning|change/.test(s))rebook();
+  else if(/person|human|agent|someone|representative/.test(s))human();
+  else if(/meal|voucher|food/.test(s))voucher();
+  else fallback(t);};
+$("#notesBtn").onclick=()=>{notes=!notes;document.body.classList.toggle("notes-on",notes);$("#notesBtn").setAttribute("aria-pressed",notes)};
+if(new URLSearchParams(location.search).has("notes"))$("#notesBtn").click();
+start();
+</script>
+</body>
+</html>
