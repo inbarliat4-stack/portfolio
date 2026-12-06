@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Knowledge Base · Liat Inbar Reis</title>
+  <meta name="description" content="An internal knowledge base that replaced scattered documents and unverified technical procedures with one governed source of truth, combining AI-powered editing with human review and approval.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="icon" href="../assets/favicon-48.png" sizes="48x48">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">Li</span>Liat Inbar Reis</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" aria-current="page">Work</a>
+        <a href="../about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← All work</a>
+        <p class="eyebrow">Internal platform · AI</p>
+        <h1 class="display">The Knowledge Base</h1>
+        <p class="lead">An internal AI-powered knowledge platform that helps service teams find information faster and give customers better answers. It replaced scattered, unverified procedures with one governed source of truth for every customer conversation. AI formats the content, and a person approves every item before it&rsquo;s published.</p>
+        <p class="lead">I designed and built it end to end: information architecture, UX/UI and front end.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Product owner and designer · IA, UX/UI, front end, launch and QA</dd></div>
+          <div><dt>Users</dt><dd>About 80 agents in sales, service and technical support, plus content editors</dd></div>
+          <div><dt>Scope</dt><dd>Content model, AI editing pipeline, review and approval workflow, role-based access · Hebrew RTL</dd></div>
+          <div><dt>Status</dt><dd><span class="tag live">In use internally</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="showcase laptop-show">
+          <figure class="ph-fig">
+            <div class="laptop"><div class="lt-screen"><iframe id="kb-demo" src="https://inbarliat4-stack.github.io/insurance-kb/" title="Knowledge base demo" loading="lazy"></iframe></div></div>
+            <div class="lt-base" aria-hidden="true"></div>
+          </figure>
+          <div class="side">
+            <p class="eyebrow">Try it now</p>
+            <h2 class="h3">Explore the knowledge base as an agent or an editor.</h2>
+            <p>Choose a role, search for information, follow a guided diagnosis, explore knowledge items, and flag errors or suggest corrections. As an editor, create new content and track document statuses throughout the publishing process.</p>
+            <p class="note">The actual platform contains internal company information, so this demo uses a fictional insurance company, Niva, and dummy content to recreate the experience. All interactions run locally in your browser.</p>
+            <div class="actions" style="margin-top:20px">
+              <a class="btn primary" id="kb-full" href="https://inbarliat4-stack.github.io/insurance-kb/" target="_blank" rel="noopener">See full screen <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-study" style="padding-top:24px;scroll-margin-top:72px">
+      <div class="wrap">
+        <div class="chapter">
+          <div class="label">The challenge</div>
+          <div class="content">
+            <h2 class="h3">The answer existed. Agents couldn&rsquo;t find it.</h2>
+            <p>The knowledge existed, but it lived in long Word files, each with its own layout, emailed around and copied. About 80 call center employees in sales, customer service and the technical team searched, guessed or asked a colleague while the customer waited.</p>
+            <p>The Sales VP decided to map the company&rsquo;s internal knowledge and replace these scattered, unverified procedures with one governed source of truth. I was asked to design the new interface. Building AI into it, to sort the content and manage editing, was my call.</p>
+            <ul>
+              <li><strong>Speed</strong>: the right step during a live call, not after it.</li>
+              <li><strong>Trust</strong>: one current version of every answer.</li>
+              <li><strong>Ownership</strong>: content writers keep writing in Word; the platform does the rest.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter">
+          <div class="label">My role</div>
+          <div class="content">
+            <h2 class="h3">From information architecture to rollout</h2>
+            <p>I designed the information architecture and content model, mapped the flows for agents and editors, and built a component-based UI with a template for each content type. An AI content pipeline feeds a human-in-the-loop review, so every answer an agent sees is structured, validated and traceable to its source. I owned the project end to end, from IA to front-end build, deployment and QA, working with the content writers, the service team&rsquo;s managers and IT.</p>
+            <ul>
+              <li><strong>Design system</strong>: one colour, code and template per item type, so agents recognise an item at a glance.</li>
+              <li><strong>AI guardrails</strong>: I defined how AI formats source documents, and the checks that keep its output faithful to the source.</li>
+              <li><strong>Build</strong>: I developed the app, the content scripts and the WordPress plugin with Claude Code.</li>
+              <li><strong>Launch and QA</strong>: I deployed it on the company domain with IT, set up Microsoft single sign-on and role-based access, tested every release against the source documents, and fed content gaps back to the writers.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter">
+          <div class="label">Definition</div>
+          <div class="content">
+            <h2 class="h3">Department, topic, item</h2>
+            <ul class="pill-list"><li>Content model</li><li>Seven item types</li><li>Roles and permissions</li></ul>
+            <p>Every answer sits in one structure: department, topic, item. Each item has a code that matches its source file and one of seven types, and each type has its own template and colour.</p>
+            <ul>
+              <li><strong>M · Diagnosis</strong>: the entry point that identifies the case and routes to the right path.</li>
+              <li><strong>R · Handling</strong>: a full path from the first question to a solution.</li>
+              <li><strong>O · Operations</strong>: how to do one action, per channel or system.</li>
+              <li><strong>E · Escalation, S · Specialist, T · Scripts, I · Reference</strong>: when to hand over, what to say, what to know.</li>
+            </ul>
+            <figure class="slide"><a href="../assets/kb/01-library.png" target="_blank" rel="noopener"><img src="../assets/kb/01-library.png" width="2160" height="1350" loading="lazy" alt="The library: departments, item types and categories as filters, a card per topic"></a></figure>
+          </div>
+        </div>
+
+        <div class="chapter">
+          <div class="label">Architecture</div>
+          <div class="content">
+            <h2 class="h3">From source document to published answer</h2>
+            <p>Every answer is structured, reviewed by a person and traceable to its source document. Content moves through five stages:</p>
+            <div class="steps flow">
+              <div class="step"><h3>Source document</h3><p>The content writers&rsquo; Word file in a shared folder. The platform only reads it and never changes it.</p></div>
+              <div class="step"><h3>Formatted source</h3><p>AI lays the document into one fixed template per item, keeps the writer&rsquo;s wording, marks missing information in yellow and checks that no source text was lost.</p></div>
+              <div class="step"><h3>Proposed version</h3><p>When a source document changes, a change check builds a new version of the item. Nothing is published automatically.</p></div>
+              <div class="step"><h3>Human review</h3><p>An editor compares the proposed version with the current one, then approves or rejects it.</p></div>
+              <div class="step"><h3>Published item</h3><p>Only published items are visible to agents. Every change is kept in the version history.</p></div>
+            </div>
+            <ul>
+              <li><strong>Consistency check before every release</strong>: the release stops if a published item&rsquo;s source isn&rsquo;t marked ready, if an item&rsquo;s code differs from its source file, or if two items share a code.</li>
+              <li><strong>Warnings</strong>: a title that doesn&rsquo;t match the source file name, and references to items that don&rsquo;t exist or aren&rsquo;t published yet.</li>
+              <li><strong>Agent feedback</strong>: agents report a problem on any item, and editors see it in the item&rsquo;s tracking panel and in a shared feedback table.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter">
+          <div class="label">Design decisions</div>
+          <div class="content">
+            <h2 class="h3">Built for a live call</h2>
+            <ul>
+              <li><strong>Guided diagnosis</strong>: one question at a time. Each answer leads to the next question or straight to the right item.</li>
+              <li><strong>Only your channel</strong>: operations items open on the channel the agent works in (app, website or CRM) and hide the rest.</li>
+              <li><strong>Links only to published items</strong>: a reference to a draft shows as plain text, so agents never land on unfinished content.</li>
+              <li><strong>Search that understands Hebrew</strong>: it covers titles, content, tags and descriptions, handles Hebrew prefixes and alternative spellings, and highlights where each match was found.</li>
+              <li><strong>Links that hold their place</strong>: every item, topic and filter has its own address, so agents can share a link, refresh without losing their place and keep several items open in tabs.</li>
+              <li><strong>A quiet, scannable interface</strong>: soft cards and one colour per item type.</li>
+            </ul>
+            <figure class="slide"><a href="../assets/kb/02-diagnosis.png" target="_blank" rel="noopener"><img src="../assets/kb/02-diagnosis.png" width="2160" height="1350" loading="lazy" alt="A diagnosis item: the purpose, shortcuts to handling paths and the diagnosis map"></a></figure>
+            <figure class="slide"><a href="../assets/kb/03-channels.png" target="_blank" rel="noopener"><img src="../assets/kb/03-channels.png" width="2160" height="1350" loading="lazy" alt="An operations item with a channel picker: Niva app, Website or CRM"></a></figure>
+          </div>
+        </div>
+
+        <div class="chapter">
+          <div class="label">Editorial workflow</div>
+          <div class="content">
+            <h2 class="h3">Editors own the content, not the code</h2>
+            <p>Roles decide what each person sees. Agents read published items only, editors create and edit, and admins also manage departments. Every item moves from draft to pending approval to published, then expired or archived, and keeps its full version history. A published item is never permanently deleted: it goes to the trash and can be restored.</p>
+            <p>Editors get a step-by-step editor with a template for each item type, and a tracking table for status, content state, missing information, priority and feedback, with export to Excel.</p>
+            <figure class="slide"><a href="../assets/kb/05-editor.png" target="_blank" rel="noopener"><img src="../assets/kb/05-editor.png" width="2160" height="1350" loading="lazy" alt="The new-item editor: name, topic, type and department, step by step"></a></figure>
+            <figure class="slide"><a href="../assets/kb/04-tracking.png" target="_blank" rel="noopener"><img src="../assets/kb/04-tracking.png" width="2160" height="1350" loading="lazy" alt="Document tracking: code, type, topic, status and last update for every item"></a></figure>
+          </div>
+        </div>
+
+        <div class="chapter">
+          <div class="label">AI in the process</div>
+          <div class="content">
+            <h2 class="h3">AI formats, people approve</h2>
+            <p>Writers keep working in Word. AI reads each document and lays it into the item template. The result is never published on its own: it arrives as a proposed version for an editor to approve.</p>
+            <p>AI output can drift, so I added automatic checks before every release. When a source document changes, the platform shows what changed. When an item&rsquo;s code, status or references don&rsquo;t match the source folder, the release stops.</p>
+            <p>I built the whole platform with Claude Code, from the first prototype to the WordPress plugin, and the demo above as well.</p>
+          </div>
+        </div>
+
+        <div class="chapter">
+          <div class="label">Deliverables</div>
+          <div class="content">
+            <h2 class="h3">What I delivered</h2>
+            <div class="deliv">
+              <article><span class="k">Product</span><h3>The knowledge app</h3><p>A library with search, filters, guided diagnosis and item pages.</p></article>
+              <article><span class="k">Content</span><h3>A content model</h3><p>Seven item types, each with a code, a colour and a fixed template.</p></article>
+              <article><span class="k">AI</span><h3>AI formatting</h3><p>Source documents laid into the template, keeping the writer&rsquo;s wording.</p></article>
+              <article><span class="k">Workflow</span><h3>Review and versions</h3><p>Draft, pending and published states, proposed versions, history and trash.</p></article>
+              <article><span class="k">Quality</span><h3>Consistency checks</h3><p>Scripts that stop a release when an item doesn&rsquo;t match its source.</p></article>
+              <article><span class="k">Platform</span><h3>WordPress plugin</h3><p>The company domain, Microsoft single sign-on and role-based permissions.</p></article>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter">
+          <div class="label">Result</div>
+          <div class="content">
+            <h2 class="h3">One place for every answer</h2>
+            <p>The knowledge base is live on the company domain. About 80 agents sign in with their work account and find every answer in one place. Editors manage content by role, and every published answer traces back to its source document.</p>
+            <p>It was built to improve four KPIs (success metrics):</p>
+            <ul>
+              <li><strong>Average handling time</strong>: the right step is on screen during the call, instead of buried in a Word file.</li>
+              <li><strong>First-call resolution</strong>: guided diagnosis routes the agent to the right path on the first try.</li>
+              <li><strong>Escalations to the technical tier</strong>: clear escalation rules, so only the cases that need a specialist reach one.</li>
+              <li><strong>Time to publish an update</strong>: a changed source document becomes a proposed version automatically, ready for review.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chapter">
+          <div class="label">What&rsquo;s next</div>
+          <div class="content">
+            <h2 class="h3">From search to an assistant</h2>
+            <p>With every answer verified, the next step is an AI assistant that answers agents in chat, using published items only and linking to the source of every answer.</p>
+            <ul>
+              <li><strong>Search analytics</strong>: searches with no result show the content team which answers are still missing.</li>
+              <li><strong>Usage insights</strong>: views and feedback per item show what agents rely on and what needs rewriting.</li>
+              <li><strong>Onboarding paths</strong>: new agents learn from the same verified content they use on calls.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <a class="next-cs" href="layers.html">
+          <div><p class="eyebrow" style="margin-bottom:8px">Next</p><span class="h3">Layers</span></div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div><p class="eyebrow">Contact</p><h2 class="h2">Let's <em>talk.</em></h2></div>
+      <div class="links">
+        <a href="mailto:inbarliat4@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/liat-inbar-reis-18854147/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/inbarliat4-stack" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      document.getElementById('kb-demo').src = 'http://localhost:5193/';
+      document.getElementById('kb-full').href = 'http://localhost:5193/';
+    }
+  </script>
+  <script src="../site.js"></script>
+</body>
+</html>
