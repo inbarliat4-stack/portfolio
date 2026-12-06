@@ -89,7 +89,7 @@
           <div class="content stack">
             <h2 class="h3">A loud identity for a music brand.</h2>
             <p>Heavy display type, electric violet and a headphones icon that works as a sign, an app icon and a website mark.</p>
-            <figure class="slide"><img src="../assets/branding/omriginal-1.jpg" width="1200" height="518" loading="lazy" alt="Omriginal logotype"></figure>
+            <figure class="slide"><video src="../assets/branding/omriginal-motion.mp4" poster="../assets/branding/omriginal-1.jpg" width="1200" height="518" autoplay muted loop playsinline preload="metadata" aria-label="Omriginal logotype animation: the stencil blocks drop in, pulse to a beat and fall away" style="display:block;width:100%;height:auto"></video></figure>
             <figure class="slide"><a href="../assets/branding/omriginal-3.jpg" target="_blank" rel="noopener"><img src="../assets/branding/omriginal-3.jpg" width="1200" height="1289" loading="lazy" alt="Omriginal headphones sign on a building"></a></figure>
             <figure class="slide"><a href="../assets/branding/omriginal-4.jpg" target="_blank" rel="noopener"><img src="../assets/branding/omriginal-4.jpg" width="1200" height="1332" loading="lazy" alt="Omriginal website on a laptop"></a></figure>
             <figure class="slide"><a href="../assets/branding/omriginal-2.jpg" target="_blank" rel="noopener"><img src="../assets/branding/omriginal-2.jpg" width="1200" height="3027" loading="lazy" alt="Omriginal website landing page"></a></figure>
@@ -182,5 +182,6 @@
     </div>
   </footer>
   <script src="../site.js"></script>
+  <script id="omr-motion">if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("video[autoplay]").forEach(v=>{v.removeAttribute("autoplay");v.pause()});</script>
 </body>
 </html>
