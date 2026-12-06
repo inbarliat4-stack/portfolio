@@ -189,8 +189,9 @@
     const g = document.getElementById("omr-eq"); if (!g) return;
     const ps = [...g.children], BASE = 327;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const BEAT = .42, AMP = .26, LEN = .32;                    // seconds per count, extra height, pulse length
-    const bump = x => x <= 0 || x >= 1 ? 0 : Math.sin(Math.PI * x) ** 2;
+    const BEAT = .42, AMP = .5, LEN = .36;                    // seconds per count, extra height, pulse length
+    // quick rise, then a smooth glide back that stops exactly at the original height (no overshoot)
+    const bump = x => x <= 0 || x >= 1 ? 0 : x < .3 ? 1 - (1 - x / .3) ** 3 : (1 + Math.cos(Math.PI * (x - .3) / .7)) / 2;
     let vis = true, t0 = null;
     new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(g.closest("svg"));
     function tick(now) {
