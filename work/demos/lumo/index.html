@@ -43,13 +43,14 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stro
 .core{border-radius:21px;background:#fff;box-shadow:var(--shadow),inset 0 1px 0 rgb(255 255 255/.8);position:relative}
 
 /* destination hero */
-.dest{height:210px;overflow:hidden;position:relative;color:#fff;background:linear-gradient(180deg,#f4c58f 0%,#eb9c7a 38%,#b96a74 62%,#4c4a6b 100%)}
-.dest .sun{position:absolute;right:120px;top:54px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#fff3d6,#ffd79a 60%,transparent 70%);opacity:.9}
-.dest svg.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px}
-.dest .tx{position:absolute;left:28px;bottom:22px}
+.dest{height:210px;overflow:hidden;position:relative;color:#fff;background:#4c4a6b}
+.dest .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 68%}
+.dest::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/0) 35%,rgb(20 18 30/.6) 100%)}
+.dest .credit{position:absolute;right:14px;bottom:8px;font-size:9.5px;opacity:.7;z-index:1}
+.dest .tx{position:absolute;left:28px;bottom:22px;z-index:1;text-shadow:0 2px 14px rgb(0 0 0/.3)}
 .dest .tx small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-bottom:2px}
 .dest h1{margin:0;font-size:64px;line-height:.95}
-.dest .ref{position:absolute;right:22px;top:20px;font-size:11.5px;padding:5px 12px;border-radius:99px;background:rgb(16 32 31/.25);backdrop-filter:blur(10px);letter-spacing:.04em}
+.dest .ref{position:absolute;z-index:1;right:22px;top:20px;font-size:11.5px;padding:5px 12px;border-radius:99px;background:rgb(16 32 31/.25);backdrop-filter:blur(10px);letter-spacing:.04em}
 
 /* boarding pass */
 .pass{display:grid;grid-template-columns:1fr 160px}
@@ -172,13 +173,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stro
 <div class="main">
   <section class="trip">
     <div class="shell"><div class="core dest">
-      <div class="sun"></div>
-      <svg class="sky" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 70 C120 40 220 60 320 52 S520 30 620 48 S760 60 800 50 V120 H0Z" fill="#7a5a78" opacity=".55"/>
-        <path d="M0 92 L40 88 L44 70 L52 70 L56 60 L60 70 L70 70 L72 84 L110 82 L116 64 L124 64 L126 54 L132 64 L140 64 L142 80 L190 78 L196 58 L200 44 L204 58 L210 76 L260 74 L268 66 L300 66 L304 74 L350 72 L356 60 L370 60 L372 70 L420 72 L470 74 L480 62 L500 62 L506 74 L560 76 L566 50 L572 50 L578 76 L620 78 L626 66 L660 66 L664 80 L720 82 L726 72 L760 72 L764 84 L800 86 V120 H0Z" fill="#3a3a58"/>
-        <path d="M440 120 L470 66 L500 120" stroke="#2c2c46" stroke-width="3" fill="none"/>
-        <path d="M0 104 H800 V120 H0Z" fill="#2c2c46"/>
-      </svg>
+      <img class="photo" src="../../../assets/lumo/lisbon.jpg" alt="" aria-hidden="true">
+      <span class="credit">Photo: Dale Cruse, CC BY 4.0</span>
       <span class="ref">K7Q2LM · 1 traveller</span>
       <div class="tx"><small>Friday · 12 December</small><h1 class="serif">Lisbon</h1></div>
     </div></div>
