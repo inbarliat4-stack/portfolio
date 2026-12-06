@@ -189,9 +189,9 @@
     const ps = [...g.children], BASE = 327, MID = 600;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Poses: one height per piece (16 pieces, left to right). 1 = the original logo.
-    const SQ = ps.map(() => .42);                                            // squash, like lowercase
-    const ZIG = ps.map((_, i) => [.58, .92, .5, 1, .7, .62, .96, .55, .88, .48, 1, .66, .9, .52, .8, .6][i % 16]);
-    const ZAG = ZIG.map(v => 1.46 - v);
+    const SQ = ps.map(() => .72);                                            // squash, like lowercase
+    const ZIG = ps.map((_, i) => [.78, .96, .74, 1, .84, .8, .98, .76, .94, .72, 1, .82, .95, .75, .9, .79][i % 16]);
+    const ZAG = ZIG.map(v => 1.74 - v);
     // A 2.6 s bar: four bass hits, then the logo rests, then two quick hits and a rest. Loops.
     const BAR = 2.6, HITS = [[0, SQ], [.32, ZIG], [.64, SQ], [.96, ZAG], [1.7, SQ], [1.9, ZIG]];
     const decay = (dt) => dt < .05 ? dt / .05 : dt < .24 ? 1 : Math.exp(-(dt - .24) * 10) * Math.cos((dt - .24) * 20);   // snap, hold, springy release
@@ -203,7 +203,7 @@
       let hit = null, dt = 9;
       for (const h of HITS) if (t >= h[0] && t - h[0] < dt) { dt = t - h[0]; hit = h[1]; }
       const k = hit ? decay(dt) : 0;
-      const punch = 1 + .035 * Math.max(0, k);                               // the whole word kicks
+      const punch = 1 + .025 * Math.max(0, k);                               // the whole word kicks
       ps.forEach((p, i) => {
         const s = 1 + ((hit ? hit[i] : 1) - 1) * k;
         p.setAttribute("transform", `translate(${MID} ${BASE}) scale(${punch} ${(s * punch).toFixed(4)}) translate(${-MID} ${-BASE})`);
