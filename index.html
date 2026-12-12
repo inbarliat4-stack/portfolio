@@ -1,54 +1,192 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Liat Inbar Reis · Product</title>
-  <meta name="description" content="A product-minded designer who builds: from UX strategy to design and AI-powered prototyping, taking ideas from concept to working products.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/favicon-48.png" sizes="48x48">
-  <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#4f46e5">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liat Inbar Reis · Product</title>
+<meta name="description" content="A product-minded designer who builds: from UX strategy to design and AI-powered prototyping, taking ideas from concept to working products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#4f46e5">
+<style>
+  /* Same palette as the live site (styles.css) */
+  :root {
+    --bg: #f6f5f2; --surface: #ffffff; --ink: #15171c; --ink-2: #4a4f5a; --ink-3: #7c818c;
+    --line: #e4e2dc; --accent: #4f46e5; --accent-soft: #ecebfd; --accent-on-dark: #8b85ff;
+    --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --out: cubic-bezier(.23, 1, .32, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .wrap { padding: 0 16px; } }
+
+  /* Colour wash behind everything: sections change it as you scroll */
+  .wash { position: fixed; inset: 0; z-index: -1; background: var(--bg); }
+  section { position: relative; }
+  .sec-dark { background: var(--ink); color: var(--accent-soft); }
+  .sec-soft { background: var(--accent-soft); }
+  .sec-light { background: var(--bg); }
+  html.fx section { background: transparent; }
+  html.fx .sec-dark { color: var(--accent-soft); }
+
+  /* Header */
+  .top { position: fixed; inset: 0 0 auto; z-index: 50; transition: color 400ms ease-out; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; text-decoration: none; letter-spacing: -.01em; }
+  .mark { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-grid; place-items: center; font: italic 400 18px/1 var(--serif); padding-bottom: 1px; }
+  .nav { display: flex; gap: 28px; }
+  .nav a { font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; opacity: .75; transition: opacity 150ms ease-out; }
+  .nav a:hover { opacity: 1; }
+  .top.on-dark { color: var(--accent-soft); }
+  html.fx .top .brand { opacity: 0; }
+  @media (max-width: 560px) { .nav { gap: 16px; } .nav a { letter-spacing: .06em; } }
+
+  /* 1 · Opening: the 3D wordmark */
+  .intro { height: 100svh; display: grid; place-items: center; overflow: hidden; perspective: 1100px; }
+  .fly { will-change: transform; }
+  .tilt { transform: rotateY(-26deg) rotateX(8deg); transform-style: preserve-3d; }
+  .word { font: italic 400 clamp(150px, 36vw, 600px)/.8 var(--serif); letter-spacing: -.03em; margin: 0; padding: 0 .08em .06em 0; }
+  .word span { color: var(--accent); }
+  .intro-sub { position: absolute; left: 32px; right: 32px; bottom: 32px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .scroll-cue { display: inline-flex; gap: 8px; align-items: center; }
+  .scroll-cue i { width: 1px; height: 28px; background: currentColor; transform-origin: top; animation: cue 1.8s var(--out) infinite; }
+  @keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* 2 · Statement */
+  .statement { padding: 22vh 0 18vh; }
+  .big { font: 400 clamp(48px, 8.4vw, 136px)/.98 var(--serif); letter-spacing: -.025em; margin: 0 0 0 auto; max-width: 13ch; text-align: right; hyphens: none; }
+  .big em { color: var(--accent-on-dark); }
+  .statement .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 14vh; }
+  .statement .cols p { margin: 0; font-size: 19px; line-height: 1.55; color: color-mix(in srgb, var(--accent-soft) 72%, transparent); max-width: 46ch; }
+  .statement .cols p:first-child { grid-column: 2; }
+  .statement .cols p + p { grid-column: 2; }
+  @media (max-width: 760px) { .statement .cols { grid-template-columns: 1fr; } .statement .cols p, .statement .cols p:first-child, .statement .cols p + p { grid-column: 1; } }
+
+  /* 3 · The word wheel */
+  .wheel-sec { height: 100svh; overflow: hidden; }
+  .wheel-stage { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1400px; }
+  .wheel-tilt { transform: rotate(-26deg); }
+  .wheel { position: relative; transform-style: preserve-3d; height: 1px; width: min(90vw, 900px); --r: clamp(200px, 26vw, 360px); }
+  .wheel li { position: absolute; left: 0; right: 0; top: -.5em; list-style: none; text-align: center; white-space: nowrap; backface-visibility: hidden;
+    font: 400 clamp(34px, 5.4vw, 80px)/1 var(--serif); letter-spacing: -.02em; transform: rotateX(var(--a)) translateZ(var(--r)); }
+  .wheel-label { position: absolute; left: max(32px, 8vw); top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: left center; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+  /* Without motion the wheel is a simple list */
+  html:not(.fx) .wheel-sec { height: auto; padding: 120px 0; }
+  html:not(.fx) .wheel-stage { position: static; perspective: none; }
+  html:not(.fx) .wheel-tilt { transform: none; }
+  html:not(.fx) .wheel { height: auto; width: auto; }
+  html:not(.fx) .wheel li { position: static; transform: none; font-size: 40px; line-height: 1.25; }
+  html:not(.fx) .wheel-label { position: static; transform: none; display: block; text-align: center; margin-bottom: 24px; }
+
+  /* 4 · Work */
+  .work { padding: 18vh 0 12vh; }
+  .work-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 10vh; }
+  .work-head h2 { font: 400 clamp(56px, 9vw, 150px)/.9 var(--serif); letter-spacing: -.03em; margin: 0; }
+  .work-head h2 em { color: var(--accent); }
+  .work-head p { margin: 0; max-width: 30ch; color: var(--ink-2); }
+  /* Cards: same look and elevation as the live site */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; row-gap: 24px; align-items: start; }
+  .grid .card:nth-child(even):not(.wide) { margin-top: 120px; }
+  .card.wide { grid-column: 1 / -1; }
+  .card { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none;
+    transition: transform 250ms cubic-bezier(.2,.7,.2,1), box-shadow 250ms ease-out; }
+  .card .media { position: relative; aspect-ratio: 16 / 10; background: var(--bg); display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .card.wide .media { aspect-ratio: 8 / 3; }
+  .card .media > img { width: 100%; height: 100%; object-fit: cover; }
+  .card .body { padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--ink-3); }
+  .card .h3 { margin: 0; font: 400 clamp(26px, 2.6vw, 36px)/1.05 var(--serif); letter-spacing: -.015em; }
+  .card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: 500; white-space: nowrap; background: var(--line); color: var(--ink-2); }
+  .tag.live { background: #e3f3ea; color: #0f7a4f; }
+  .tag.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  @media (hover: hover) and (pointer: fine) { a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px -12px rgb(0 0 0 / .18); } }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .grid .card:nth-child(even):not(.wide) { margin-top: 0; } .card.wide .media { aspect-ratio: 16 / 10; } .card.wide .media img { object-position: 0 50%; } }
+
+  /* 5 · How I work: stacking cards */
+  .how { padding: 12vh 0 20vh; }
+  .how h2 { font: 400 clamp(48px, 7vw, 110px)/.95 var(--serif); letter-spacing: -.03em; margin: 0 0 8vh; text-align: center; }
+  .how h2 em { color: var(--accent); }
+  .stack { max-width: 880px; margin: 0 auto; }
+  .step { position: sticky; top: calc(16vh + var(--i) * 22px); background: var(--surface); border-radius: 22px; padding: clamp(28px, 4vw, 56px); margin-bottom: 18vh;
+    box-shadow: 0 1px 2px rgb(21 23 28 / .04), 0 30px 60px -30px rgb(21 23 28 / .25); display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: start; transform-origin: 50% 0; }
+  .step:last-child { margin-bottom: 0; }
+  .step .n { font: 400 64px/1 var(--serif); color: var(--accent); }
+  .step h3 { margin: 0; font: 400 clamp(32px, 3.6vw, 52px)/1 var(--serif); letter-spacing: -.02em; }
+  .step p { margin: 14px 0 0; font-size: 18px; color: var(--ink-2); max-width: 40ch; }
+  @media (max-width: 560px) { .step { grid-template-columns: 1fr; gap: 8px; } .step .n { font-size: 44px; } }
+
+  /* 6 · Finale */
+  .finale { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 16vh 0 40px; }
+  .finale .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin: 0 0 24px; }
+  .finale h2 { font: 400 clamp(72px, 15vw, 260px)/.85 var(--serif); letter-spacing: -.035em; margin: 0; }
+  .finale h2 em { color: var(--accent-on-dark); }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 56px; }
+  .links a { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--accent-soft) 30%, transparent); text-decoration: none; font-weight: 500;
+    transition: background 200ms ease-out, color 200ms ease-out, transform 160ms var(--out); }
+  .links a:hover { background: var(--accent-soft); color: var(--ink); }
+  .links a:active { transform: scale(.97); }
+  .foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: 14vh; font-size: 13px; opacity: .5; }
+
+</style>
 </head>
 <body>
-  <header class="top">
+<div class="wash" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">Li</span>Liat Inbar Reis</a>
+    <nav class="nav" aria-label="Main"><a href="#work">Work</a><a href="about.html">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · Opening -->
+  <section class="intro sec-light" data-bg="#f6f5f2">
+    <div class="fly"><div class="tilt"><h1 class="word" aria-label="Liat Inbar Reis">Liat<span>.</span></h1></div></div>
+    <div class="intro-sub"><span>Product · Design · AI</span><span class="scroll-cue"><i></i>Scroll</span></div>
+  </section>
+
+  <!-- 2 · Statement -->
+  <section class="statement sec-dark" data-bg="#15171c" data-dark>
     <div class="wrap">
-      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">Li</span>Liat Inbar Reis</a>
-      <nav class="nav" aria-label="Main">
-        <a href="#work">Work</a>
-        <a href="about.html">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow reveal">Product · Design · AI</p>
-        <h1 class="display reveal">A product-minded designer who <em>builds.</em></h1>
-        <p class="lead reveal">From UX strategy to design and AI-powered prototyping, I turn ideas into working products.</p>
-        <p class="lead reveal">Currently at wecom, a mobile network operator, leading the transformation of its digital customer journey &mdash; from onboarding and sales to activation and account management.</p>
-        <p class="lead reveal">I&rsquo;m also developing an internal AI-driven knowledge platform that empowers service teams to work smarter, find information faster and deliver a better customer experience.</p>
-        <div class="actions reveal">
-          <a class="btn primary" href="#work">See the work <span class="arrow">→</span></a>
-          <a class="btn" href="about.html">About me</a>
-        </div>
+      <p class="big split">A product&#8209;minded designer who <em>builds.</em></p>
+      <div class="cols">
+        <p class="fade">From UX strategy to design and AI-powered prototyping, I turn ideas into working products.</p>
+        <p class="fade">At wecom, a mobile network operator, I lead the transformation of its digital customer journey, from onboarding and sales to activation and account management. I&rsquo;m also building an AI-driven knowledge platform for its service teams.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="work" style="padding-top:24px">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <h2 class="h2">Selected <em>work</em></h2>
-        </div>
+  <!-- 3 · Word wheel -->
+  <section class="wheel-sec sec-soft" data-bg="#ecebfd">
+    <div class="wheel-stage">
+      <span class="wheel-label">What I work on</span>
+      <div class="wheel-tilt">
+        <ul class="wheel" aria-label="What I work on">
+          <li>Product Design</li><li>UX Strategy</li><li>Customer Journeys</li><li>AI Prototyping</li>
+          <li>Design Systems</li><li>User Research</li><li>Front-end with AI</li><li>Product Marketing</li>
+          <li>Go-to-Market</li><li>Usability Testing</li><li>Information Architecture</li><li>Branding</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-        <div class="grid">
-          <a class="card lead reveal" href="work/wecom.html">
+  <!-- 4 · Work -->
+  <section id="work" class="work sec-light" data-bg="#f6f5f2">
+    <div class="wrap">
+      <div class="work-head"><h2>Selected <em>work</em></h2><p>Seven projects, each told from research to a working product.</p></div>
+      <div class="grid" id="grid">
+          <a class="card lead" href="work/wecom.html">
             <div class="media" style="background:#fbeee7"><img src="assets/wecom/cover.png" alt="The new wecom website on a laptop, with Account Settings and the online shop on two phones" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
             <div class="body">
               <div class="meta"><span>wecom · Rebranding · Customer journey</span><span style="display:inline-flex;gap:6px;flex-wrap:wrap"><span class="tag live">Shop live</span><span class="tag live">Full Demo</span></span></div>
@@ -57,7 +195,7 @@
             </div>
           </a>
 
-          <a class="card lead reveal" href="work/knowledge-base.html">
+          <a class="card lead" href="work/knowledge-base.html">
             <div class="media" style="background:#fff4ee"><img src="assets/kb/cover.png?v=9" alt="Knowledge Base: AI-powered knowledge platform, designed by Liat Inbar. A laptop shows the wecom logo and the words מינהלת ידע" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
             <div class="body">
               <div class="meta"><span>Internal platform</span><span class="tag live">Live demo</span></div>
@@ -66,7 +204,7 @@
             </div>
           </a>
 
-          <a class="card half reveal" href="work/layers.html">
+          <a class="card half" href="work/layers.html">
             <div class="media"><img src="assets/layers/cover.png" alt="Layers: collaborative project management platform, designed by Liat Inbar" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%"></div>
             <div class="body">
               <div class="meta"><span>Web platform</span><span class="tag live">Live app</span></div>
@@ -75,7 +213,7 @@
             </div>
           </a>
 
-          <a class="card half reveal" href="work/coffeenet.html">
+          <a class="card half" href="work/coffeenet.html">
             <div class="media" style="background:radial-gradient(circle at 50% 60%,#fbe3ee,#f6f5f2 70%)"><img src="assets/coffeenet/cover.png" alt="CoFFeeNet coffee cup" loading="lazy" style="position:absolute;top:0;bottom:0;left:22%;margin:auto 0;width:auto;height:78%;object-fit:contain"><figure style="position:absolute;top:50%;left:62%;transform:translateY(-50%);margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;width:26%"><img src="assets/coffeenet/app-icon.png" alt="CoFFeeNet app icon" loading="lazy" style="width:100%;height:auto;border-radius:22.5%;box-shadow:0 10px 28px rgba(96,3,46,.18),0 2px 6px rgba(0,0,0,.08)"><figcaption style="font-weight:500;font-size:clamp(12px,1.3vw,17px);color:#1c1d22">CoFFeeNet</figcaption></figure></div>
             <div class="body">
               <div class="meta"><span>Mobile app</span><span class="tag live">Live app</span></div>
@@ -84,7 +222,7 @@
             </div>
           </a>
 
-          <a class="card half reveal" href="work/matchme.html">
+          <a class="card half" href="work/matchme.html">
             <div class="media"><img src="assets/matchme/cover.png?v=2" alt="Match | Me: a smiling woman holding her phone in front of a clothes rack" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>
             <div class="body">
               <div class="meta"><span>Mobile app</span><span class="tag live">Live app</span></div>
@@ -93,7 +231,7 @@
             </div>
           </a>
 
-          <a class="card half reveal" href="work/tokyo.html">
+          <a class="card half" href="work/tokyo.html">
             <div class="media" style="background:#fff"><img src="assets/tokyo/cover.png" alt="Tokyo Is Yours: the logo beside the printed Hebrew guidebook, front and back covers" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)"></div>
             <div class="body">
               <div class="meta"><span>Branding · Book publishing</span><span class="tag live">Published</span></div>
@@ -102,7 +240,7 @@
             </div>
           </a>
 
-          <a class="card wide reveal" href="work/branding.html">
+          <a class="card wide" href="work/branding.html">
             <div class="media" style="background:#f3eef8"><img src="assets/branding/cover-wide.png?v=12" alt="Branding side projects: Orita Yoga Studio, Omriginal, GANA chocolate and Grace in Motion posters" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
             <div class="body">
               <div class="meta"><span>Graphic design · Side projects</span><span class="tag">9 brands</span></div>
@@ -111,35 +249,158 @@
             </div>
           </a>
         </div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section>
-      <div class="wrap">
-        <div class="sec-head reveal"><h2 class="h2">How I <em>work</em></h2></div>
-        <div class="steps">
-          <div class="step reveal"><h3>Discover</h3><p>Surveys, interviews, competitor research and the business rules behind the process.</p></div>
-          <div class="step reveal"><h3>Define</h3><p>Flows, requirements and test scenarios that a developer can build from.</p></div>
-          <div class="step reveal"><h3>Design</h3><p>One design system across every screen, tested with real users.</p></div>
-          <div class="step reveal"><h3>Build with AI</h3><p>Working prototypes coded with AI tools such as Claude Code, ready for handover.</p></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contact">
+  <!-- 5 · How I work -->
+  <section class="how sec-light" data-bg="#f6f5f2">
     <div class="wrap">
-      <div>
-        <p class="eyebrow">Contact</p>
-        <h2 class="h2">Let's <em>talk.</em></h2>
-      </div>
-      <div class="links">
-        <a href="mailto:inbarliat4@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/liat-inbar-reis-18854147/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/liatinbar" target="_blank" rel="noopener">GitHub</a>
+      <h2>How I <em>work</em></h2>
+      <div class="stack">
+        <article class="step" style="--i:0"><span class="n">01</span><div><h3>Discover</h3><p>Surveys, interviews, competitor research and the business rules behind the process.</p></div></article>
+        <article class="step" style="--i:1"><span class="n">02</span><div><h3>Define</h3><p>Flows, requirements and test scenarios that a developer can build from.</p></div></article>
+        <article class="step" style="--i:2"><span class="n">03</span><div><h3>Design</h3><p>One design system across every screen, tested with real users.</p></div></article>
+        <article class="step" style="--i:3"><span class="n">04</span><div><h3>Build with AI</h3><p>Working prototypes coded with AI tools such as Claude Code, ready for handover.</p></div></article>
       </div>
     </div>
-  </footer>
-  <script src="site.js"></script>
+  </section>
+
+  <!-- 6 · Finale -->
+  <section id="contact" class="finale sec-dark" data-bg="#15171c" data-dark>
+    <div class="wrap" style="width:100%">
+      <p class="eyebrow">Contact</p>
+      <h2 class="split">Let&rsquo;s <em>talk.</em></h2>
+      <div class="links">
+        <a href="mailto:inbarliat4@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/liat-inbar-reis-18854147/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/liatinbar" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="foot"><span>Liat Inbar Reis</span><span>Product · Design · AI</span></div>
+    </div>
+  </section>
+</main>
+
+
+<script>
+
+// Wheel: place words around the cylinder
+const words = [...document.querySelectorAll('.wheel li')];
+const STEP = 360 / words.length;
+words.forEach((li, i) => li.style.setProperty('--a', `${i * STEP}deg`));
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !window.gsap || !window.ScrollTrigger) return;   // page stays fully readable without motion
+  document.documentElement.classList.add('fx');
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Smooth scroll
+  if (window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault(); lenis.scrollTo(el);
+    }));
+  }
+
+  const header = document.querySelector('.top'), wash = document.querySelector('.wash');
+
+  // Background wash + header colour follow the section in view
+  // (reads the section under the middle of the screen on every scroll, so pins and late-loading images can't confuse it)
+  const secs = [...document.querySelectorAll('section[data-bg]')];
+  let currentSec = null;
+  const updateWash = () => {
+    const y = innerHeight * 0.55;
+    const sec = secs.find(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }) || currentSec;
+    if (!sec || sec === currentSec) return;
+    currentSec = sec;
+    gsap.to(wash, { backgroundColor: sec.dataset.bg, duration: 0.7, ease: 'power2.out', overwrite: true });
+    header.classList.toggle('on-dark', sec.hasAttribute('data-dark'));
+  };
+  ScrollTrigger.addEventListener('refresh', updateWash);
+  gsap.ticker.add(updateWash);
+
+  // 1 · Wordmark: tilts toward the mouse, then flies into the header on scroll
+  const tilt = document.querySelector('.tilt');
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const ry = gsap.quickTo(tilt, 'rotationY', { duration: 0.9, ease: 'power3.out' });
+    const rx = gsap.quickTo(tilt, 'rotationX', { duration: 0.9, ease: 'power3.out' });
+    gsap.set(tilt, { rotationY: -26, rotationX: 8 });
+    addEventListener('pointermove', e => {
+      ry(-26 + (e.clientX / innerWidth - .5) * 16);
+      rx(8 - (e.clientY / innerHeight - .5) * 10);
+    });
+  }
+  gsap.from('.word', { yPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out' });
+  const brand = document.querySelector('.top .brand');
+  gsap.timeline({ scrollTrigger: { trigger: '.intro', start: 'top top', end: 'bottom top', scrub: true } })
+    .to('.fly', { scale: 0.12, xPercent: -230, yPercent: -260, opacity: 0, ease: 'power2.in' }, 0)
+    .to('.intro-sub', { opacity: 0, ease: 'none' }, 0)
+    .to(brand, { opacity: 1, ease: 'none' }, 0.6);
+
+  // 2 · Words light up as you scroll
+  document.querySelectorAll('.split').forEach(el => {
+    const walk = (node) => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part.trim()) { frag.append(part); return; }
+          const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.append(s);
+        });
+        n.replaceWith(frag);
+      } else walk(n);
+    });
+    walk(el);
+    gsap.fromTo(el.querySelectorAll('.w'), { opacity: 0.12 }, {
+      opacity: 1, stagger: 0.1, ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true }
+    });
+  });
+  gsap.utils.toArray('.fade').forEach(p => gsap.from(p, {
+    opacity: 0, y: 24, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: p, start: 'top 85%' }
+  }));
+
+  // 3 · Wheel turns with scroll; words fade and blur away from the front
+  const wheel = document.querySelector('.wheel');
+  const state = { rot: 0 };
+  const paint = () => {
+    wheel.style.transform = `rotateX(${state.rot}deg)`;
+    words.forEach((li, i) => {
+      let a = ((i * STEP + state.rot) % 360 + 540) % 360 - 180;   // -180..180, 0 = facing you
+      const c = Math.cos(a * Math.PI / 180);
+      li.style.opacity = c <= 0 ? 0 : Math.pow(c, 2.2).toFixed(3);
+      li.style.filter = `blur(${((1 - Math.max(c, 0)) * 5).toFixed(2)}px)`;
+    });
+  };
+  paint();
+  gsap.to(state, {
+    rot: STEP * (words.length - 1), ease: 'none', onUpdate: paint,
+    scrollTrigger: { trigger: '.wheel-sec', start: 'top top', end: '+=260%', pin: true, scrub: 0.6 }
+  });
+
+  // 4 · Covers drift inside their frames; cards rise in
+  gsap.utils.toArray('.card').forEach(card => {
+    gsap.from(card, { y: 60, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 90%' } });
+  });
+  gsap.from('.work-head h2', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.work-head', start: 'top 85%' } });
+
+  // 5 · Earlier cards sink back as the next one lands on top
+  const steps = gsap.utils.toArray('.step');
+  steps.forEach((s, i) => {
+    if (i === steps.length - 1) return;
+    gsap.to(s, { scale: 0.94, opacity: 0.55, ease: 'none',
+      scrollTrigger: { trigger: steps[i + 1], start: 'top 85%', end: 'top 30%', scrub: true } });
+  });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
 </body>
 </html>
